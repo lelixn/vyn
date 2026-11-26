@@ -1,0 +1,48 @@
+name: Deployment handoff
+
+# This workflow intentionally validates a release artifact only. The actual
+# deploy step must be selected after the repository owner confirms the hosting
+# provider, domain, database, storage, and secret configuration.
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment to validate"
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
+
+permissions:
+  contents: read
+
+jobs:
+  release-check:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DIRECT_URL: ${{ secrets.DIRECT_URL }}
+      NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+      NEXTAUTH_URL: ${{ vars.NEXTAUTH_URL }}
+      NEXTAUTH_SECRET: ${{ secrets.NEXTAUTH_SECRET }}
+      STORAGE_DRIVER: ${{ vars.STORAGE_DRIVER || 's3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:deploy
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build
+      - name: Deployment blocked pending hosting confirmation
+        run: |
+          echo "Build validated for ${{ inputs.environment }}."
+          echo "Configure the hosting-specific deployment action only after the owner confirms the target."

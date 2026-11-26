@@ -1,0 +1,38 @@
+name: Search quality report
+description: Report an irrelevant, unsafe, missing, or duplicated visual result.
+title: "[Search]: "
+labels:
+  - search-quality
+  - triage
+body:
+  - type: input
+    id: query
+    attributes:
+      label: Query
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and provider
+      description: Include the result title/source, not an image download.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue type
+      options:
+        - Irrelevant result
+        - Unsafe result
+        - Duplicate result
+        - Missing relevant result
+        - Provider failure
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true

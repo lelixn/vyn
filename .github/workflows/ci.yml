@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: motif
+          POSTGRES_PASSWORD: motif
+          POSTGRES_DB: motif
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U motif -d motif"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://motif:motif@localhost:5432/motif?schema=public
+      DIRECT_URL: postgresql://motif:motif@localhost:5432/motif?schema=public
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ci-only-secret-that-is-at-least-32-characters
+      STORAGE_DRIVER: local
+      LOCAL_STORAGE_DIR: .storage
+      BACKGROUND_REMOVAL_PROVIDER: imgly
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npm run db:deploy
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run lint
+      - run: npm run build

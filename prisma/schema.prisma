@@ -1,0 +1,473 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  MODERATOR
+  ADMIN
+}
+
+enum Visibility {
+  PUBLIC
+  UNLISTED
+  PRIVATE
+}
+
+enum PostStatus {
+  DRAFT
+  PENDING_REVIEW
+  PUBLISHED
+  ARCHIVED
+  REMOVED
+}
+
+enum CollectionItemKind {
+  IMAGE
+  TEXT
+}
+
+enum NotificationType {
+  LIKE
+  COMMENT
+  FOLLOW
+  SAVE
+  COLLECTION
+  MENTION
+  SYSTEM
+  REPORT_UPDATE
+}
+
+enum ReportReason {
+  SPAM
+  HARASSMENT
+  ADULT
+  COPYRIGHT
+  VIOLENCE
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWING
+  RESOLVED
+  DISMISSED
+}
+
+enum TokenType {
+  VERIFY_EMAIL
+  RESET_PASSWORD
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  username      String    @unique
+  bio           String?
+  coverImage    String?
+  location      String?
+  website       String?
+  role          Role      @default(USER)
+  isSuspended   Boolean   @default(false)
+  showLikes     Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  posts              Post[]
+  collections        Collection[]
+  likes              Like[]
+  comments           Comment[]
+  following          Follow[]            @relation("Follower")
+  followers          Follow[]            @relation("Following")
+  notifications      Notification[]      @relation("NotificationRecipient")
+  notificationActors Notification[]      @relation("NotificationActor")
+  savedPalettes      SavedPalette[]
+  stickerProjects    StickerProject[]
+  remixProjects      RemixProject[]
+  canvasBoards       CanvasBoard[]
+  reports            Report[]            @relation("Reporter")
+  targetedReports    Report[]            @relation("ReportedUser")
+  reviewedReports    Report[]            @relation("Reviewer")
+  blocks             Block[]             @relation("Blocker")
+  blockedBy          Block[]             @relation("Blocked")
+  interests          UserInterest[]
+  verificationTokens VerificationToken[]
+  collectionItems    CollectionItem[]
+
+  @@index([role, isSuspended])
+  @@index([createdAt])
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  coverImage  String?
+  color       String   @default("#E4573D")
+  isActive    Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  posts     Post[]
+  interests UserInterest[]
+
+  @@index([isActive, sortOrder])
+}
+
+model Tag {
+  id         String   @id @default(cuid())
+  name       String   @unique
+  slug       String   @unique
+  usageCount Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  posts PostTag[]
+}
+
+model Post {
+  id           String                   @id @default(cuid())
+  title        String
+  description  String?
+  sourceUrl    String?
+  attribution  String?
+  visibility   Visibility               @default(PUBLIC)
+  status       PostStatus               @default(PUBLISHED)
+  categoryId   String
+  creatorId    String
+  viewCount    Int                      @default(0)
+  likeCount    Int                      @default(0)
+  saveCount    Int                      @default(0)
+  commentCount Int                      @default(0)
+  searchVector Unsupported("tsvector")? @map("search_vector")
+  createdAt    DateTime                 @default(now())
+  updatedAt    DateTime                 @updatedAt
+  publishedAt  DateTime?                @default(now())
+
+  category        Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  creator         User             @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  images          Image[]
+  tags            PostTag[]
+  collectionItems CollectionItem[]
+  likes           Like[]
+  comments        Comment[]
+  reports         Report[]
+  notifications   Notification[]
+  savedPalettes   SavedPalette[]
+
+  @@index([creatorId, status, createdAt])
+  @@index([categoryId, status, publishedAt])
+  @@index([status, visibility, createdAt])
+  @@index([likeCount])
+  @@index([viewCount])
+}
+
+model Image {
+  id           String   @id @default(cuid())
+  postId       String
+  storageKey   String   @unique
+  url          String
+  thumbnailUrl String
+  width        Int
+  height       Int
+  format       String
+  mimeType     String
+  bytes        Int
+  altText      String?
+  position     Int      @default(0)
+  palette      Json?
+  createdAt    DateTime @default(now())
+
+  post             Post             @relation(fields: [postId], references: [id], onDelete: Cascade)
+  collectionItems  CollectionItem[]
+  collectionCovers Collection[]
+
+  @@index([postId, position])
+}
+
+model PostTag {
+  postId String
+  tagId  String
+
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag  Tag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+  @@index([tagId])
+}
+
+model Collection {
+  id           String     @id @default(cuid())
+  ownerId      String
+  title        String
+  description  String?
+  visibility   Visibility @default(PUBLIC)
+  coverImage   String?
+  coverImageId String?
+  isMoodboard  Boolean    @default(false)
+  isDefault    Boolean    @default(false)
+  shareToken   String     @unique @default(cuid())
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  owner         User             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items         CollectionItem[]
+  coverAsset    Image?           @relation(fields: [coverImageId], references: [id], onDelete: SetNull)
+  notifications Notification[]
+
+  @@index([ownerId, updatedAt])
+  @@index([visibility, createdAt])
+}
+
+model CollectionItem {
+  id           String             @id @default(cuid())
+  collectionId String
+  postId       String?
+  imageId      String?
+  addedById    String
+  kind         CollectionItemKind @default(IMAGE)
+  note         String?
+  position     Int
+  createdAt    DateTime           @default(now())
+
+  collection Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  post       Post?      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  image      Image?     @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  addedBy    User       @relation(fields: [addedById], references: [id], onDelete: Cascade)
+
+  @@unique([collectionId, postId])
+  @@index([collectionId, position])
+}
+
+model Like {
+  userId    String
+  postId    String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@id([userId, postId])
+  @@index([postId, createdAt])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  postId    String
+  userId    String
+  parentId  String?
+  body      String
+  isDeleted Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  post          Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent        Comment?       @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies       Comment[]      @relation("CommentReplies")
+  notifications Notification[]
+
+  @@index([postId, createdAt])
+  @@index([parentId])
+}
+
+model Follow {
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("Follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("Following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+  @@index([followingId, createdAt])
+}
+
+model Notification {
+  id           String           @id @default(cuid())
+  userId       String
+  actorId      String?
+  type         NotificationType
+  postId       String?
+  collectionId String?
+  commentId    String?
+  data         Json?
+  read         Boolean          @default(false)
+  createdAt    DateTime         @default(now())
+
+  user       User        @relation("NotificationRecipient", fields: [userId], references: [id], onDelete: Cascade)
+  actor      User?       @relation("NotificationActor", fields: [actorId], references: [id], onDelete: SetNull)
+  post       Post?       @relation(fields: [postId], references: [id], onDelete: Cascade)
+  collection Collection? @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  comment    Comment?    @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@index([userId, read, createdAt])
+}
+
+model SavedPalette {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  colors       Json
+  imageUrl     String?
+  sourcePostId String?
+  createdAt    DateTime @default(now())
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sourcePost Post? @relation(fields: [sourcePostId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+}
+
+model StickerProject {
+  id             String   @id @default(cuid())
+  userId         String
+  name           String
+  sourceImageUrl String?
+  resultImageUrl String?
+  settings       Json
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model RemixProject {
+  id           String   @id @default(cuid())
+  userId       String
+  name         String
+  canvas       Json
+  thumbnailUrl String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+}
+
+model CanvasBoard {
+  id           String     @id @default(cuid())
+  userId       String
+  name         String
+  doc          Json
+  thumbnailUrl String?
+  visibility   Visibility @default(PRIVATE)
+  shareToken   String     @unique @default(cuid())
+  template     String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@index([visibility, updatedAt])
+}
+
+model VisualAsset {
+  id           String   @id @default(cuid())
+  source       String
+  externalId   String
+  title        String
+  description  String?
+  thumbnailUrl String
+  previewUrl   String
+  fullUrl      String
+  sourceUrl    String
+  creator      String?
+  creatorUrl   String?
+  license      String?
+  licenseUrl   String?
+  width        Int?
+  height       Int?
+  orientation  String?
+  color        String?
+  tags         String[] @default([])
+  attribution  String?
+  metadata     Json?
+  searchVector Unsupported("tsvector")? @map("search_vector")
+  fetchedAt    DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@unique([source, externalId])
+  @@index([source, fetchedAt])
+  @@index([color])
+  @@index([orientation])
+  @@index([width, height])
+  @@index([fetchedAt])
+}
+
+model Report {
+  id           String       @id @default(cuid())
+  reporterId   String
+  postId       String?
+  userId       String?
+  reason       ReportReason
+  details      String?
+  status       ReportStatus @default(PENDING)
+  reviewedById String?
+  createdAt    DateTime     @default(now())
+  resolvedAt   DateTime?
+
+  reporter   User  @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  post       Post? @relation(fields: [postId], references: [id], onDelete: SetNull)
+  targetUser User? @relation("ReportedUser", fields: [userId], references: [id], onDelete: SetNull)
+  reviewer   User? @relation("Reviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([status, createdAt])
+  @@index([postId])
+  @@index([userId])
+}
+
+model Block {
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
+
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+
+  @@id([blockerId, blockedId])
+  @@index([blockedId])
+}
+
+model UserInterest {
+  userId     String
+  categoryId String
+  weight     Float    @default(1)
+  updatedAt  DateTime @updatedAt
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([userId, categoryId])
+  @@index([categoryId, weight])
+}
+
+model VerificationToken {
+  id         String    @id @default(cuid())
+  email      String
+  tokenHash  String    @unique
+  type       TokenType
+  expiresAt  DateTime
+  createdAt  DateTime  @default(now())
+  consumedAt DateTime?
+
+  user User @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@index([email, type])
+  @@index([expiresAt])
+}

@@ -1,0 +1,5 @@
+# Local development override: a host PostgreSQL instance may already occupy 5432.
+services:
+  postgres:
+    ports:
+      - "5433:5432"
