@@ -14,11 +14,14 @@ MOTIF runs on Node 20.19+ with a PostgreSQL database and an S3-compatible object
 - [ ] `STORAGE_DRIVER=s3` with bucket, region, access key and secret
 - [ ] Bucket CORS allows the app origin for direct browser access if objects are public
 - [ ] `BACKGROUND_REMOVAL_PROVIDER=removebg` with a real API key, or local model cache sized appropriately
+- [ ] CPU-only ONNX Runtime install is enabled by the checked-in `.npmrc`; do not enable CUDA unless the hosting image provides a supported GPU runtime
 - [ ] Domain-level rate limiting / WAF in front of the app
 - [ ] Moderation owner and review process confirmed; new uploads remain `PENDING_REVIEW`
 - [ ] Pixel-level image moderation configured if automated visual screening is required
 - [ ] Backups configured for PostgreSQL
 - [ ] Error monitoring configured (the structured logger writes JSON to stdout)
+- [ ] Load balancer health check configured for `GET /api/health` and expects `200`
+      only when the application can reach PostgreSQL
 
 ## 2. Build and migrate
 

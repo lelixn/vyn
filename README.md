@@ -137,6 +137,9 @@ MOTIF does **not** simulate background removal. Two real providers are supported
 2. remove.bg API — set `BACKGROUND_REMOVAL_PROVIDER=removebg` and `REMOVEBG_API_KEY`.
 
 When neither provider can run, the endpoint returns `503 PROVIDER_UNAVAILABLE`. The UI surfaces that error rather than faking a result.
+The repository pins the ONNX Runtime Node binding and sets its documented
+CUDA-install skip flag in `.npmrc`; CI and production use the bundled CPU
+provider, so no CUDA toolkit or GPU runtime is required.
 
 ## Design system
 

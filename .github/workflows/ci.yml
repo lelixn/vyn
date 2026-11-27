@@ -35,6 +35,7 @@ jobs:
       STORAGE_DRIVER: local
       LOCAL_STORAGE_DIR: .storage
       BACKGROUND_REMOVAL_PROVIDER: imgly
+      npm_config_onnxruntime_node_install_cuda: skip
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,6 +43,7 @@ jobs:
           node-version: 20
           cache: npm
       - run: npm ci
+      - run: npm run verify:onnx
       - run: npm run db:generate
       - run: npm run db:deploy
       - run: npm run typecheck

@@ -60,12 +60,13 @@ or attribution checks.
    an approved moderation service before treating uploads as automatically
    publishable.
 3. **Dependency audit:** `npm audit --omit=dev --audit-level=high` currently
-   reports 9 high advisories. Remaining paths are Prisma 6 build tooling,
-   NextAuth v4's Nodemailer 7 peer dependency, and the unpatched nested
-   `sharp`/`zod` dependencies of `@imgly/background-removal-node`. Lodash and
-   PostCSS were upgraded through compatible overrides. Do not run
-   `npm audit fix --force` without a planned Prisma/NextAuth upgrade and
-   regression pass.
+   reports 8 advisories (7 high, 1 moderate). The remaining paths are Prisma 6
+   build tooling, NextAuth v4's Nodemailer 7 peer dependency, and the
+   unpatched nested zod dependency of `@imgly/background-removal-node`.
+   `sharp` is unified on the current 0.35.5 release through a compatible
+   override. Lodash and PostCSS were also upgraded through compatible
+   overrides. Do not run `npm audit fix --force` without a planned
+   Prisma/NextAuth upgrade and regression pass.
 4. **Provider availability:** Openverse may need credentials, quota review, or
    a timeout policy before production traffic. Fail-closed filtering must
    remain in place.

@@ -22,3 +22,7 @@ All notable changes to MOTIF will be documented here.
 - Cached visual results are re-ranked instead of being returned by fetch time.
 - Explicit or unknown-safety cached assets are excluded from fallback results.
 - Production authentication now requires a 32-character `NEXTAUTH_SECRET`.
+- ONNX Runtime is pinned explicitly and optional CUDA downloads are skipped so
+  clean Linux installs use the bundled CPU background-removal provider.
+- Sharp is unified across the image pipeline to avoid loading incompatible
+  native libvips copies and to remove the vulnerable nested sharp package.
