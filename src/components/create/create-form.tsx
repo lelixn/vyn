@@ -4,7 +4,7 @@ import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ImagePlus, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Switch, Textarea } from "@/components/ui/form";
@@ -13,16 +13,18 @@ import { cn } from "@/lib/utils";
 
 interface Category { id: string; name: string }
 
-export function CreateForm({ categories }: { categories: Category[] }) {
+export function CreateForm() {
   const { status } = useSession();
   const authenticated = status === "authenticated";
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+  const [categoriesLoading, setCategoriesLoading] = useState(true);
   const [files, setFiles] = useState<File[]>([]);
   const [previews, setPreviews] = useState<string[]>([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [categoryId, setCategoryId] = useState(categories[0]?.id ?? "");
+  const [categoryId, setCategoryId] = useState("");
   const [tags, setTags] = useState("");
   const [visibility, setVisibility] = useState("PUBLIC");
   const [sourceUrl, setSourceUrl] = useState("");
@@ -31,6 +33,20 @@ export function CreateForm({ categories }: { categories: Category[] }) {
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    apiFetch<Category[]>("/api/categories", { signal: controller.signal })
+      .then((list) => { if (!controller.signal.aborted) setCategories(list); })
+      .catch(() => { if (!controller.signal.aborted) setCategories([]); })
+      .finally(() => { if (!controller.signal.aborted) setCategoriesLoading(false); });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    const first = categories[0];
+    if (!categoryId && first) setCategoryId(first.id);
+  }, [categories, categoryId]);
 
   function addFiles(list: FileList | File[]) {
     const incoming = Array.from(list).filter((file) => file.type.startsWith("image/"));
@@ -132,7 +148,8 @@ export function CreateForm({ categories }: { categories: Category[] }) {
         <Field label="Title"><Input value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Quiet Geometry" maxLength={140} /></Field>
         <Field label="Description"><Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What should people notice?" /></Field>
         <Field label="Category">
-          <Select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
+          <Select value={categoryId} onChange={(event) => setCategoryId(event.target.value)} disabled={categoriesLoading}>
+            <option value="">{categoriesLoading ? "Loading categories…" : "Choose a category"}</option>
             {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
           </Select>
         </Field>

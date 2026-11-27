@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async rewrites() {
+    // Auth.js still links to /auth/error. The notice now lives inside sign-in so
+    // the project stays under the Vercel Hobby function limit.
+    return [{ source: "/auth/error", destination: "/auth/signin" }];
+  },
 };
 
 export default nextConfig;

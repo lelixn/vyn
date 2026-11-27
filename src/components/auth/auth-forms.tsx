@@ -71,6 +71,7 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
   const params = useSearchParams();
   const callbackUrl = params.get("callbackUrl") ?? "/explore";
   const justVerified = params.get("verified") === "1";
+  const authError = params.get("error");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -96,6 +97,8 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
     router.push(callbackUrl);
     router.refresh();
   }
+
+  if (authError) return <AuthErrorNotice code={authError} />;
 
   return (
     <div className="space-y-6">
