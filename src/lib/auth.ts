@@ -85,7 +85,7 @@ export const authOptions: NextAuthOptions = {
       : []),
   ],
   callbacks: {
-    async jwt({ token, user, account }) {
+    async jwt({ token, user, account, trigger }) {
       if (account && user) {
         if (account.provider === "credentials") {
           token.id = user.id;
@@ -116,6 +116,18 @@ export const authOptions: NextAuthOptions = {
           token.id = dbUser.id;
           token.username = dbUser.username;
           token.role = dbUser.role;
+        }
+      }
+      if (trigger === "update" && token.id) {
+        const refreshed = await db.user.findUnique({
+          where: { id: token.id },
+          select: { username: true, role: true, name: true, image: true },
+        });
+        if (refreshed) {
+          token.username = refreshed.username;
+          token.role = refreshed.role;
+          token.name = refreshed.name ?? refreshed.username;
+          token.picture = refreshed.image;
         }
       }
       return token;

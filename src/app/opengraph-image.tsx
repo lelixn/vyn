@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F7F7F5",
-          color: "#111111",
+          background: "#F7F5F1",
+          color: "#171714",
           padding: "68px 80px",
           fontFamily: "Arial, sans-serif",
         }}
@@ -28,8 +28,8 @@ export default function OpenGraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "#111111",
-              color: "#F7F7F5",
+              background: "#E4573D",
+              color: "#F7F5F1",
               fontSize: "30px",
               fontWeight: 700,
             }}
@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
             <span>Discover. Collect.</span>
             <span>Create.</span>
           </div>
-          <div style={{ fontSize: "24px", color: "#70706C" }}>
+          <div style={{ fontSize: "24px", color: "#1F6F63" }}>
             A visual discovery workspace for designers, artists and curious minds.
           </div>
         </div>

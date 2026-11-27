@@ -144,6 +144,7 @@ export function Header() {
           {session ? (
             <div className="hidden items-center gap-2 sm:flex">
               {session.user.role !== "USER" ? <Link href="/admin" className="eyebrow px-2 hover:text-signal">Admin</Link> : null}
+              <Link href="/settings" className="eyebrow px-2 hover:text-signal" aria-current={pathname === "/settings" ? "page" : undefined}>Settings</Link>
               <Link href={`/profile/${session.user.username}`} aria-label="Your profile">
                 <Avatar src={session.user.image} name={session.user.name ?? session.user.username} size={32} />
               </Link>
@@ -177,6 +178,7 @@ export function Header() {
             {session ? (
               <>
                 <Link href={`/profile/${session.user.username}`} onClick={closeMobile} className="py-2 text-sm">Your profile</Link>
+                <Link href="/settings" onClick={closeMobile} className="py-2 text-sm" aria-current={pathname === "/settings" ? "page" : undefined}>Settings</Link>
                 {session.user.role !== "USER" ? <Link href="/admin" onClick={closeMobile} className="py-2 text-sm">Admin</Link> : null}
                 <button onClick={() => signOut({ callbackUrl: "/" })} className="py-2 text-left text-sm">Sign out</button>
               </>

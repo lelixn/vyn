@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "A visual discovery workspace for designers, artists and curious minds.",
     start_url: "/",
     display: "standalone",
-    background_color: "#F7F7F5",
-    theme_color: "#111111",
+    background_color: "#F7F5F1",
+    theme_color: "#E4573D",
     icons: [
       {
         src: "/icon.svg",

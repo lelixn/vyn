@@ -37,6 +37,28 @@ export async function getProfile(username: string, viewerId: string | null) {
   return { ...user, following, blocked, isOwner: viewerId === user.id };
 }
 
+export async function getAccountProfile(userId: string) {
+  return db.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: {
+      id: true,
+      email: true,
+      username: true,
+      name: true,
+      image: true,
+      bio: true,
+      coverImage: true,
+      location: true,
+      website: true,
+      showLikes: true,
+      emailVerified: true,
+      role: true,
+      createdAt: true,
+      interests: { select: { categoryId: true, weight: true } },
+    },
+  });
+}
+
 export async function updateProfile(userId: string, data: {
   name?: string;
   username?: string;
@@ -60,15 +82,7 @@ export async function updateProfile(userId: string, data: {
       await tx.userInterest.createMany({ data: interests.map((categoryId) => ({ userId, categoryId, weight: 1.5 })) });
     }
   });
-  return getProfileById(userId);
-}
-
-async function getProfileById(userId: string) {
-  const user = await db.user.findUniqueOrThrow({
-    where: { id: userId },
-    select: { id: true, username: true, name: true, image: true, bio: true, coverImage: true, showLikes: true },
-  });
-  return user;
+  return getAccountProfile(userId);
 }
 
 export async function likedPosts(username: string, viewerId: string | null, limit = 48) {
