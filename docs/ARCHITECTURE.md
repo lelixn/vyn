@@ -1,6 +1,6 @@
-# MOTIF — Architecture
+# VYN — Architecture
 
-MOTIF is a visual discovery and creative production platform. The product follows a single loop:
+VYN is a visual discovery and creative production platform. The product follows a single loop:
 
 **Discover → Save → Organize → Create → Remix → Share**
 

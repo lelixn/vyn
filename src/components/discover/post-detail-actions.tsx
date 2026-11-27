@@ -115,7 +115,7 @@ export function PostDetailActions(props: Props) {
   async function share() {
     const url = window.location.href;
     if (navigator.share) {
-      await navigator.share({ title: "FORMA reference", url }).catch(() => undefined);
+      await navigator.share({ title: "VYN reference", url }).catch(() => undefined);
     } else {
       await navigator.clipboard.writeText(url);
       toast.success("Link copied");

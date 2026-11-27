@@ -16,19 +16,19 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_USER: motif
-          POSTGRES_PASSWORD: motif
-          POSTGRES_DB: motif
+          POSTGRES_USER: vyn
+          POSTGRES_PASSWORD: vyn
+          POSTGRES_DB: vyn
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U motif -d motif"
+          --health-cmd "pg_isready -U vyn -d vyn"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
     env:
-      DATABASE_URL: postgresql://motif:motif@localhost:5432/motif?schema=public
-      DIRECT_URL: postgresql://motif:motif@localhost:5432/motif?schema=public
+      DATABASE_URL: postgresql://vyn:vyn@localhost:5432/vyn?schema=public
+      DIRECT_URL: postgresql://vyn:vyn@localhost:5432/vyn?schema=public
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       NEXTAUTH_URL: http://localhost:3000
       NEXTAUTH_SECRET: ci-only-secret-that-is-at-least-32-characters

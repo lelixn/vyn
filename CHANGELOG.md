@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MOTIF will be documented here.
+All notable changes to VYN will be documented here.
 
 ## Unreleased
 

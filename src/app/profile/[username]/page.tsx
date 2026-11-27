@@ -21,7 +21,7 @@ type Search = Promise<{ tab?: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { username } = await params;
   const profile = await getProfile(username, null).catch(() => null);
-  return { title: profile?.name ?? `@${username}`, description: profile?.bio ?? `Creative profile on FORMA.` };
+  return { title: `VYN · ${profile?.name ?? `@${username}`}`, description: profile?.bio ?? "Creative profile on VYN." };
 }
 
 export default async function ProfilePage({ params, searchParams }: { params: Params; searchParams: Search }) {

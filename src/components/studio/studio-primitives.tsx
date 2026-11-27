@@ -78,7 +78,7 @@ export function EmptyPanel({ title, description, action, icon }: { title: string
         {icon ?? <Sparkles size={20} />}
       </span>
       <div className="space-y-2">
-        <span className="eyebrow">Studio canvas</span>
+        <span className="eyebrow">VYN Studio canvas</span>
         <h3 className="font-display text-2xl sm:text-3xl">{title}</h3>
         <p className="mx-auto max-w-md text-sm leading-relaxed text-muted">{description}</p>
       </div>

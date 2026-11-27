@@ -4,8 +4,8 @@ import { authOptions } from "@/lib/auth";
 import { VisualDiscovery } from "@/components/discover/visual-discovery";
 
 export const metadata: Metadata = {
-  title: "Discover",
-  description: "Search open image libraries and the FORMA community in one place, then carry references into the canvas.",
+  title: "VYN Discover",
+  description: "Search open image libraries and the VYN community in one place, then carry references into the canvas.",
 };
 
 export const dynamic = "force-dynamic";

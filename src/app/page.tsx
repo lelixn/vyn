@@ -39,7 +39,7 @@ export default async function LandingPage() {
     <div>
       <section className="mx-auto max-w-[1440px] px-4 pt-10 sm:px-6 lg:px-10 lg:pt-16">
         <div className="flex items-center justify-between border-b border-line pb-4">
-          <span className="eyebrow">Independent visual atlas · Vol. 01</span>
+           <span className="eyebrow">VYN / Independent visual atlas · Vol. 01</span>
           <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-muted sm:block">Discover / Save / Create</span>
         </div>
 
@@ -51,11 +51,11 @@ export default async function LandingPage() {
               <span className="text-signal">Make what</span><br />comes next.
             </h1>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              FORMA is a visual discovery workspace for designers, artists and curious minds. Save references, build moodboards, extract palettes and remix ideas into something entirely yours.
+              VYN is a visual discovery workspace for designers, artists and curious minds. Save references, build moodboards, extract palettes and remix ideas into something entirely yours.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Button href="/discover" variant="signal" size="lg">Explore the atlas <ArrowUpRight size={16} /></Button>
-              <Button href="/studio/canvas" variant="secondary" size="lg">Open Canvas</Button>
+               <Button href="/discover" variant="signal" size="lg">Explore VYN <ArrowUpRight size={16} /></Button>
+               <Button href="/studio/canvas" variant="secondary" size="lg">Open VYN Canvas</Button>
               <Button href="/create" variant="ghost" size="lg">Publish your work</Button>
             </div>
             <div className="mt-14 grid grid-cols-2 gap-6 border-t border-line pt-6 sm:grid-cols-4">
@@ -98,13 +98,13 @@ export default async function LandingPage() {
 
       <section className="border-y border-line bg-surface">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-8 gap-y-3 px-4 py-4 sm:px-6 lg:px-10">
-          <span className="eyebrow">Inside the studio</span>
+           <span className="eyebrow">Inside VYN Studio</span>
           {([
-            ["Sticker Studio", "/studio/sticker"],
-            ["Design Extractor", "/studio/extractor"],
-            ["Remix Lab", "/studio/remix"],
-            ["Canvas", "/studio/canvas"],
-            ["Moodboards", "/collections"],
+             ["VYN Sticker Studio", "/studio/sticker"],
+             ["VYN Studio", "/studio/extractor"],
+             ["VYN Remix Lab", "/studio/remix"],
+             ["VYN Canvas", "/studio/canvas"],
+             ["VYN Collections", "/collections"],
           ] as Array<[string, string]>).map(([label, href]) => (
             <Link key={href} href={href} className="group inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-muted transition hover:text-signal">
               {label} <MoveDownRight size={13} className="transition group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
@@ -187,7 +187,7 @@ export default async function LandingPage() {
           </div>
           <div className="flex flex-col justify-between gap-8">
             <p className="max-w-lg text-sm leading-relaxed text-muted">
-              FORMA gives every creative a place to collect references, organize them into living moodboards, and use real tools to turn inspiration into original work.
+               VYN gives every creative a place to collect references, organize them into living moodboards, and use real tools to turn inspiration into original work.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button href="/create" variant="signal" size="lg">Start creating <ArrowUpRight size={16} /></Button>

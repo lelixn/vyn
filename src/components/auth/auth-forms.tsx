@@ -197,7 +197,7 @@ export function SignUpForm() {
       <Field label="Email"><Input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@studio.com" /></Field>
       <Field label="Password" hint="At least 10 characters"><Input required type="password" minLength={10} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} /></Field>
       {error ? <p role="alert" className="text-sm text-signal">{error}</p> : null}
-      <Button type="submit" variant="signal" size="lg" className="w-full" disabled={busy}>{busy ? "Creating…" : "Join FORMA"}</Button>
+      <Button type="submit" variant="signal" size="lg" className="w-full" disabled={busy}>{busy ? "Creating…" : "Join VYN"}</Button>
       <p className="text-center text-xs text-muted">Already a member? <Link href="/auth/signin" className="hover:text-signal">Sign in</Link></p>
     </form>
   );

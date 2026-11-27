@@ -10,7 +10,7 @@ type Params = Promise<{ token: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { token } = await params;
   const collection = await getSharedCollection(token).catch(() => null);
-  return { title: collection?.title ?? "Shared collection", description: collection?.description ?? undefined };
+  return { title: `VYN · ${collection?.title ?? "Shared collection"}`, description: collection?.description ?? "A shared VYN collection." };
 }
 
 export default async function SharedCollectionPage({ params }: { params: Params }) {

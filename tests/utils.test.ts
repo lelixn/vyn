@@ -20,7 +20,7 @@ describe("shared utilities", () => {
   });
 
   it("only accepts http(s) URLs", () => {
-    expect(isValidHttpUrl("https://forma.dev/a")).toBe(true);
+    expect(isValidHttpUrl("https://vyn.dev/a")).toBe(true);
     expect(isValidHttpUrl("javascript:alert(1)")).toBe(false);
   });
 });

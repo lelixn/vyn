@@ -127,13 +127,13 @@ export function ExtractorStudio() {
 
   function downloadJson() {
     if (!result) return;
-    downloadText(JSON.stringify({ name, sourcePostId: result.sourcePostId ?? null, ...result }, null, 2), "forma-palette.json", "application/json");
+    downloadText(JSON.stringify({ name, sourcePostId: result.sourcePostId ?? null, ...result }, null, 2), "vyn-palette.json", "application/json");
     toast.success("Palette JSON downloaded");
   }
 
   function downloadCss() {
     if (!result) return;
-    downloadText(paletteCss(result, name), "forma-palette.css", "text/css");
+    downloadText(paletteCss(result, name), "vyn-palette.css", "text/css");
     toast.success("CSS variables downloaded");
   }
 
@@ -333,7 +333,7 @@ export function ExtractorStudio() {
     <>
       <StudioShell
         eyebrow="Creative studio / 02"
-        title="Design Extractor"
+        title="VYN Studio"
         description="Pull a real, quantized color system from any reference image — swatches, RGB values, population and ready-to-use gradients."
         active="extractor"
         rail={rail}

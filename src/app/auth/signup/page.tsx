@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { SignUpForm } from "@/components/auth/auth-forms";
 
-export const metadata: Metadata = { title: "Join FORMA" };
+export const metadata: Metadata = {
+  title: "Join VYN",
+  description: "Create a VYN account for a private library, public collections and creative studios.",
+};
 
 export default function SignUpPage() {
   return (

@@ -73,7 +73,7 @@ export function CreateForm({ categories }: { categories: Category[] }) {
          toast.success("Submitted for safety review");
          router.push(authenticated ? "/explore" : "/discover");
        } else {
-         toast.success(!authenticated ? "Published as a guest" : publish ? "Published to FORMA" : "Draft saved");
+         toast.success(!authenticated ? "Published as a guest" : publish ? "Published to VYN" : "Draft saved");
          router.push(`/post/${post.id}`);
        }
     } catch (err) {
@@ -159,7 +159,7 @@ export function CreateForm({ categories }: { categories: Category[] }) {
           <p className="border-t border-line pt-5 text-xs leading-relaxed text-muted">Anyone can publish here. Guest posts are published immediately and can be reported or removed by moderators.</p>
         )}
         <Button onClick={submit} variant="signal" size="lg" className="w-full" disabled={busy}>
-          {busy ? "Publishing…" : authenticated && !publish ? "Save draft" : "Publish to FORMA"}
+           {busy ? "Publishing…" : authenticated && !publish ? "Save draft" : "Publish to VYN"}
         </Button>
       </aside>
     </div>

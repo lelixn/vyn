@@ -5,7 +5,7 @@ export interface DiscoveryCategory {
   query: string;
   color: string;
   description: string;
-  /** Matching FORMA category slug, when one exists. */
+  /** Matching VYN category slug, when one exists. */
   communitySlug?: string;
 }
 

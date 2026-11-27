@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { db } from "@/lib/db";
 import { CreateForm } from "@/components/create/create-form";
 
-export const metadata: Metadata = { title: "Publish" };
+export const metadata: Metadata = {
+  title: "VYN Publish",
+  description: "Publish original work and visual references to the VYN community.",
+};
 export const dynamic = "force-dynamic";
 
 export default async function CreatePage() {

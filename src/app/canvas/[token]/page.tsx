@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { token } = await params;
   const board = await getSharedCanvasBoard(token).catch(() => null);
   return {
-    title: board?.name ?? "Shared canvas",
-    description: board ? `A shared FORMA canvas by ${board.user.name ?? board.user.username}.` : "A shared FORMA canvas.",
+    title: `VYN · ${board?.name ?? "Shared canvas"}`,
+    description: board ? `A shared VYN Canvas by ${board.user.name ?? board.user.username}.` : "A shared VYN Canvas.",
   };
 }
 

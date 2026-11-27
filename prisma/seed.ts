@@ -24,11 +24,11 @@ const categories = [
 ] as const;
 
 const creators = [
-  { username: "mira-sol", name: "Mira Sol", email: "mira@forma.local", bio: "Art director building quiet visual systems.", location: "Copenhagen", role: "ADMIN" as const },
-  { username: "kenji-a", name: "Kenji Aoki", email: "kenji@forma.local", bio: "Architect. Obsessed with concrete and daylight.", location: "Tokyo", role: "USER" as const },
-  { username: "noor-studio", name: "Noor Studio", email: "noor@forma.local", bio: "Brand systems for cultural institutions.", location: "Beirut", role: "MODERATOR" as const },
-  { username: "leo-frame", name: "Leo Marchetti", email: "leo@forma.local", bio: "Photographer of streets and silhouettes.", location: "Milan", role: "USER" as const },
-  { username: "ana-pixels", name: "Ana Ribeiro", email: "ana@forma.local", bio: "3D artist and digital craftsperson.", location: "Lisbon", role: "USER" as const },
+  { username: "mira-sol", name: "Mira Sol", email: "mira@vyn.local", bio: "Art director building quiet visual systems.", location: "Copenhagen", role: "ADMIN" as const },
+  { username: "kenji-a", name: "Kenji Aoki", email: "kenji@vyn.local", bio: "Architect. Obsessed with concrete and daylight.", location: "Tokyo", role: "USER" as const },
+  { username: "noor-studio", name: "Noor Studio", email: "noor@vyn.local", bio: "Brand systems for cultural institutions.", location: "Beirut", role: "MODERATOR" as const },
+  { username: "leo-frame", name: "Leo Marchetti", email: "leo@vyn.local", bio: "Photographer of streets and silhouettes.", location: "Milan", role: "USER" as const },
+  { username: "ana-pixels", name: "Ana Ribeiro", email: "ana@vyn.local", bio: "3D artist and digital craftsperson.", location: "Lisbon", role: "USER" as const },
 ];
 
 type SeedPost = {
@@ -105,7 +105,7 @@ async function main() {
   const userMap = new Map<string, string>();
   for (const creator of creators) {
     const user = await db.user.upsert({
-      where: { email: creator.email },
+      where: { username: creator.username },
       create: {
         email: creator.email,
         username: creator.username,
@@ -127,6 +127,7 @@ async function main() {
       },
       update: {
         name: creator.name,
+        email: creator.email,
         bio: creator.bio,
         role: creator.role,
         emailVerified: new Date(),

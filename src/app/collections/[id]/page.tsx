@@ -12,7 +12,7 @@ type Params = Promise<{ id: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { id } = await params;
   const collection = await getCollection(id, null).catch(() => null);
-  return { title: collection?.title ?? "Collection", description: collection?.description ?? "A collection on FORMA." };
+  return { title: `VYN · ${collection?.title ?? "Collection"}`, description: collection?.description ?? "A collection on VYN." };
 }
 
 export default async function CollectionPage({ params }: { params: Params }) {

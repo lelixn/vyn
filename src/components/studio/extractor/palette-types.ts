@@ -57,5 +57,5 @@ export function gradientsFromColors(colors: PaletteColor[]): PaletteGradient[] {
 export function paletteCss(result: PaletteResult, name: string): string {
   const variables = result.colors.map((color, index) => `  --palette-${index + 1}: ${color.hex};`).join("\n");
   const gradients = result.gradients.map((gradient, index) => `  --palette-gradient-${index + 1}: ${gradient.css};`).join("\n");
-  return `/* ${name} · FORMA */\n:root {\n${variables}${gradients ? `\n${gradients}` : ""}\n}\n`;
+  return `/* ${name} · VYN */\n:root {\n${variables}${gradients ? `\n${gradients}` : ""}\n}\n`;
 }

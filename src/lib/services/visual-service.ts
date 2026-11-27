@@ -14,7 +14,7 @@ import { collectProviderResults } from "@/lib/search/provider-results";
 import { logError } from "@/lib/logger";
 
 const SOURCE_LABELS: Record<string, string> = {
-  community: "FORMA community",
+  community: "VYN community",
   wikimedia: "Wikimedia Commons",
   openverse: "Openverse",
   unsplash: "Unsplash",
@@ -137,14 +137,14 @@ function postToItem(post: Awaited<ReturnType<typeof getPost>>): VisualItem | nul
     sourceUrl: `/post/${post.id}`,
     creator: post.creator.name ?? post.creator.username,
     creatorUrl: `/profile/${post.creator.username}`,
-    license: "Published on FORMA",
+    license: "Published on VYN",
     licenseUrl: null,
     width: image.width,
     height: image.height,
     orientation: image.width > image.height * 1.05 ? "landscape" : image.height > image.width * 1.05 ? "portrait" : "square",
     color: typeof first?.hex === "string" ? first.hex : null,
     tags: post.tags.map((row) => row.tag.name),
-    attribution: `@${post.creator.username} on FORMA`,
+    attribution: `@${post.creator.username} on VYN`,
     downloadLocation: null,
   };
 }
@@ -418,7 +418,7 @@ export async function trackVisualDownload(id: string) {
     const url = new URL(location);
     url.searchParams.set("client_id", key);
     await fetch(url, {
-      headers: { "User-Agent": "FORMA/1.0 (visual discovery)" },
+      headers: { "User-Agent": "VYN/1.0 (visual discovery)" },
       cache: "no-store",
     });
     return { tracked: true };

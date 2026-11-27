@@ -4,7 +4,10 @@ import { redirect } from "next/navigation";
 import { authOptions } from "@/lib/auth";
 import { AdminConsole } from "@/components/admin/admin-console";
 
-export const metadata: Metadata = { title: "Admin" };
+export const metadata: Metadata = {
+  title: "VYN Admin",
+  description: "VYN community stewardship and moderation.",
+};
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {

@@ -45,17 +45,17 @@ export function mapCommunityRows(rows: CommunityRow[]): ProviderAsset[] {
       sourceUrl: `${publicAppUrl}/post/${row.id}`,
       creator: row.creator.name ?? row.creator.username,
       creatorUrl: `${publicAppUrl}/profile/${row.creator.username}`,
-      license: "Published on FORMA",
+      license: "Published on VYN",
       licenseUrl: null,
       width: image.width,
       height: image.height,
       orientation: orientationOf(image.width, image.height),
       color: paletteColor(image.palette),
       tags: row.tags.map((tag) => tag.tag.name).slice(0, 10),
-      attribution: `@${row.creator.username} on FORMA`,
+      attribution: `@${row.creator.username} on VYN`,
       categorySlug: row.category.slug,
       safetyStatus: "safe",
-      safetySource: "FORMA moderation queue",
+      safetySource: "VYN moderation queue",
       engagement: row.likeCount + row.saveCount * 2,
       metadata: { postId: row.id, category: row.category.name, categorySlug: row.category.slug },
     }];
@@ -64,9 +64,9 @@ export function mapCommunityRows(rows: CommunityRow[]): ProviderAsset[] {
 
 export const communityProvider: ProviderAdapter = {
   id: "community",
-  label: "FORMA community",
+  label: "VYN community",
   homepage: "/explore",
-  attribution: "Original references published by the FORMA community.",
+  attribution: "Original references published by the VYN community.",
   requiresKey: false,
   isConfigured: () => true,
   async search(input: ProviderSearchInput) {

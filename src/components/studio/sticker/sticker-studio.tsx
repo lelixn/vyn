@@ -152,7 +152,7 @@ export function StickerStudio() {
   function exportPng() {
     const dataUrl = currentDataUrl();
     if (!dataUrl) return;
-    downloadDataUrl(dataUrl, `forma-sticker-${Date.now()}.png`);
+    downloadDataUrl(dataUrl, `vyn-sticker-${Date.now()}.png`);
     toast.success("Transparent PNG exported at 2×");
   }
 
@@ -174,7 +174,7 @@ export function StickerStudio() {
       });
       zip.file("settings.json", JSON.stringify(pack.map((item) => ({ name: item.name, settings: item.settings })), null, 2));
       const blob = await zip.generateAsync({ type: "blob" });
-      downloadBlob(blob, "forma-sticker-pack.zip");
+      downloadBlob(blob, "vyn-sticker-pack.zip");
       toast.success(`Pack of ${pack.length} stickers downloaded`);
     } catch (caught) {
       toast.error(messageOf(caught, "The pack could not be created"));
@@ -417,7 +417,7 @@ export function StickerStudio() {
     <>
       <StudioShell
         eyebrow="Creative studio / 01"
-        title="Sticker Studio"
+        title="VYN Sticker Studio"
         description="Cut a subject out of any image, style it, then export a crisp transparent sticker or a whole pack."
         active="sticker"
         rail={rail}

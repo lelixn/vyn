@@ -1,6 +1,6 @@
-# Contributing to MOTIF
+# Contributing to VYN
 
-Thank you for helping make MOTIF a safer, more useful visual discovery and
+Thank you for helping make VYN a safer, more useful visual discovery and
 creative production tool.
 
 ## Local setup

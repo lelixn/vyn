@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in MOTIF.
+description: Report a reproducible problem in VYN.
 title: "[Bug]: "
 labels:
   - bug
@@ -29,7 +29,7 @@ body:
   - type: input
     id: commit
     attributes:
-      label: MOTIF version or commit
+      label: VYN version or commit
   - type: textarea
     id: logs
     attributes:

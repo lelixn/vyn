@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { SignInForm } from "@/components/auth/auth-forms";
 import { googleAuthEnabled } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = {
+  title: "VYN Sign in",
+  description: "Sign in to VYN to save references, organize collections and continue creating.",
+};
 
 export default function SignInPage() {
   return (

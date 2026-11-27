@@ -208,7 +208,7 @@ export function RemixStudio() {
   function exportPng() {
     const stage = stageRef.current;
     if (!stage) return;
-    downloadDataUrl(stage.toDataURL({ pixelRatio: 2, mimeType: "image/png" }), `forma-remix-${Date.now()}.png`);
+    downloadDataUrl(stage.toDataURL({ pixelRatio: 2, mimeType: "image/png" }), `vyn-remix-${Date.now()}.png`);
     toast.success("PNG exported at 2×");
   }
 
@@ -447,7 +447,7 @@ export function RemixStudio() {
     <>
       <StudioShell
         eyebrow="Creative studio / 03"
-        title="Remix Lab"
+        title="VYN Remix Lab"
         description="Compose images, type and shapes on a real Konva canvas. Drag, transform, reorder, then export or save an editable draft."
         active="remix"
         rail={rail}

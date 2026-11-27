@@ -199,7 +199,7 @@ export async function providerFetch(url: string, init: RequestInit = {}, timeout
       signal: controller.signal,
       headers: {
         Accept: "application/json",
-        "User-Agent": "FORMA/1.0 (visual discovery; https://github.com/forma)",
+        "User-Agent": "VYN/1.0 (visual discovery; https://github.com/lelixn/vyn)",
         ...init.headers,
       },
       cache: "no-store",

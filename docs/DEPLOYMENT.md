@@ -1,6 +1,6 @@
-# MOTIF Deployment Guide
+# VYN Deployment Guide
 
-MOTIF runs on Node 20.19+ with a PostgreSQL database and an S3-compatible object store. The local storage and mail adapters are for development only.
+VYN runs on Node 20.19+ with a PostgreSQL database and an S3-compatible object store. The local storage and mail adapters are for development only.
 
 ## 1. Production checklist
 
@@ -49,7 +49,7 @@ Set:
 
 ```env
 STORAGE_DRIVER=s3
-S3_BUCKET=forma-media
+S3_BUCKET=vyn-media
 S3_REGION=auto
 S3_ENDPOINT=
 S3_ACCESS_KEY_ID=

@@ -453,13 +453,13 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
   if (!ready) {
     return (
       <div className="flex h-[calc(100vh-4rem)] items-center justify-center bg-canvas">
-        <div className="flex items-center gap-3 text-muted"><LoaderCircle size={18} className="animate-spin" /> Preparing your workspace</div>
+        <div className="flex items-center gap-3 text-muted"><LoaderCircle size={18} className="animate-spin" /> Preparing your VYN Canvas workspace</div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-canvas">
+    <div aria-label="VYN Canvas workspace" className="flex h-[calc(100vh-4rem)] flex-col overflow-hidden bg-canvas">
       <div className="flex flex-wrap items-center gap-2 border-b border-line bg-surface px-3 py-2">
         <button
           type="button"

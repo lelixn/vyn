@@ -48,7 +48,7 @@ or attribution checks.
 - User uploads are held for moderation; public feed, post detail, related posts,
   and provider paths apply server-side safety checks.
 - Provider access is limited to official Wikimedia, Openverse, Unsplash, Pexels,
-  and MOTIF community APIs. Pinterest and Google Images are not scraped.
+  and VYN community APIs. Pinterest and Google Images are not scraped.
 
 ## Remaining blockers and decisions
 

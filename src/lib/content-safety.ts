@@ -10,7 +10,7 @@ export class ContentSafetyError extends Error {
 }
 
 /**
- * MOTIF is general-audience by default. These terms are deliberately
+ * VYN is general-audience by default. These terms are deliberately
  * conservative: an asset is excluded when provider metadata identifies
  * sexual content, nudity, or a common adult-content marker.
  */

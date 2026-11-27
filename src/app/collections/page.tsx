@@ -9,7 +9,10 @@ import { CreateCollectionButton } from "@/components/collections/create-collecti
 import { LocalBookmarks } from "@/components/collections/local-bookmarks";
 import { Avatar, Badge, EmptyState, SectionHeading } from "@/components/ui/display";
 
-export const metadata: Metadata = { title: "Collections" };
+export const metadata: Metadata = {
+  title: "VYN Collections",
+  description: "Organize visual references into VYN collections and moodboards.",
+};
 export const dynamic = "force-dynamic";
 
 export default async function CollectionsPage() {
@@ -30,7 +33,7 @@ export default async function CollectionsPage() {
       <div className="mb-10 flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <span className="eyebrow">Organize what matters</span>
-          <h1 className="mt-3 font-display text-5xl sm:text-6xl">Collections</h1>
+           <h1 className="mt-3 font-display text-5xl sm:text-6xl">VYN Collections</h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">Boards, moodboards and reference libraries. Drag things into place, leave notes, and share the ones worth opening.</p>
         </div>
         {session ? <CreateCollectionButton /> : null}

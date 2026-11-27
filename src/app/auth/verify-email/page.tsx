@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { VerifyEmailForm } from "@/components/auth/auth-forms";
 
-export const metadata: Metadata = { title: "Verify email" };
+export const metadata: Metadata = {
+  title: "VYN Verify email",
+  description: "Verify your email address to activate your VYN account.",
+};
 
 export default async function VerifyEmailPage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token = "" } = await searchParams;

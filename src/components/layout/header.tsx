@@ -15,13 +15,13 @@ import { cn } from "@/lib/utils";
 import { useUiStore } from "@/store/ui-store";
 
 const nav = [
-  { href: "/discover", label: "Discover" },
-  { href: "/explore", label: "Explore" },
-  { href: "/collections", label: "Collections" },
-  { href: "/studio/canvas", label: "Canvas" },
-  { href: "/studio/sticker", label: "Sticker Studio" },
-  { href: "/studio/extractor", label: "Extractor" },
-  { href: "/studio/remix", label: "Remix Lab" },
+  { href: "/discover", label: "VYN Discover" },
+  { href: "/explore", label: "VYN Explore" },
+  { href: "/collections", label: "VYN Collections" },
+  { href: "/studio/canvas", label: "VYN Canvas" },
+  { href: "/studio/sticker", label: "VYN Sticker Studio" },
+  { href: "/studio/extractor", label: "VYN Studio" },
+  { href: "/studio/remix", label: "VYN Remix Lab" },
 ];
 
 interface SearchResults {
@@ -97,7 +97,7 @@ export function Header() {
                 }
               }}
               placeholder="Search ideas, tags, makers"
-              aria-label="Search FORMA"
+              aria-label="Search VYN"
               className="h-9 w-52 rounded-full border border-line bg-surface pl-9 pr-3 text-xs outline-none transition focus:w-72 focus:border-signal lg:w-64"
             />
             {searchOpen && results ? (

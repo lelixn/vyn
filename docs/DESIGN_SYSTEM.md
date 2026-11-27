@@ -1,23 +1,23 @@
-# FORMA — Design system
+# VYN — Design system
 
 ## Identity
 
-FORMA is an editorial creative atlas. The identity uses warm paper, deep ink, precise rules, oversized type and a single vermillion signal color. No glass surfaces, no neon gradients, no generic dashboard chrome.
+VYN is a minimalist editorial creative atlas. The identity uses off-white canvas, black ink, neutral grey rules, oversized type and precise spacing. No glass surfaces, neon gradients or generic dashboard chrome.
 
-**Tagline:** Where ideas take form.
+**Tagline:** Discover. Collect. Create.
 
 ## Tokens
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `canvas` | `#F7F5F1` | `#0E0E0C` | page background |
-| `surface` | `#FFFFFF` | `#171714` | cards, panels |
-| `ink` | `#171714` | `#F5F2EC` | primary text |
-| `muted` | `#77746E` | `#A5A199` | secondary text |
-| `line` | `#DFDCD4` | `#2D2C28` | borders/rules |
-| `signal` | `#E4573D` | `#FF6B4A` | actionable accent |
-| `sea` | `#1F6F63` | `#6FC7B4` | success/secondary accent |
-| `gold` | `#B8893B` | `#E3B765` | featured |
+| `canvas` | `#F7F7F5` | `#0B0B0B` | page background |
+| `surface` | `#FFFFFF` | `#141414` | cards, panels |
+| `ink` | `#111111` | `#F4F4EF` | primary text |
+| `muted` | `#70706C` | `#A2A29D` | secondary text |
+| `line` | `#D9D9D4` | `#2D2D2A` | borders/rules |
+| `signal` | `#111111` | `#F4F4EF` | actionable contrast |
+| `sea` | `#5F5F5A` | `#C2C2B9` | success/secondary neutral |
+| `gold` | `#8A8A82` | `#A8A89E` | featured neutral |
 
 Type: **Fraunces** (display, optical sizing) + **Inter** (UI). Monospace labels use system mono for metadata.
 

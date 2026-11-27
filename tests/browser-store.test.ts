@@ -14,7 +14,7 @@ import { readLocalItems, writeLocalItems } from "@/lib/browser-store";
 describe("browser storage", () => {
   beforeEach(() => values.clear());
 
-  it("scopes local lists to the FORMA prefix", () => {
+  it("scopes local lists to the app prefix", () => {
     expect(writeLocalItems("bookmarks", [{ id: "post_1" }])).toBe(true);
     expect(values.has("forma.local.bookmarks")).toBe(true);
     expect(readLocalItems<{ id: string }>("bookmarks")).toEqual([{ id: "post_1" }]);

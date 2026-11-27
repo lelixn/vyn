@@ -8,7 +8,7 @@ import type { CanvasBoardLocal, CanvasDoc } from "./types";
 export type ExportFormat = "png" | "jpeg" | "pdf";
 
 function safeName(name: string) {
-  return name.replace(/[^a-z0-9-_]+/gi, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "forma-canvas";
+  return name.replace(/[^a-z0-9-_]+/gi, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "vyn-canvas";
 }
 
 function stageDataUrl(stage: Konva.Stage, doc: CanvasDoc, mimeType: "image/png" | "image/jpeg") {
@@ -51,7 +51,7 @@ export async function exportCanvas(stage: Konva.Stage, doc: CanvasDoc, format: E
   const pageRef = pdf.addPage([page.width, page.height]);
   pageRef.drawImage(image, { x: 0, y: 0, width: page.width, height: page.height });
   pdf.setTitle(name.slice(0, 120));
-  pdf.setCreator("FORMA Canvas");
+  pdf.setCreator("VYN Canvas");
   const output = await pdf.save();
   downloadBlob(new Blob([output as unknown as BlobPart], { type: "application/pdf" }), `${base}.pdf`);
 }
@@ -75,18 +75,18 @@ export function canvasThumbnail(stage: Konva.Stage, doc: CanvasDoc) {
 
 export function exportProject(board: CanvasBoardLocal) {
   downloadText(JSON.stringify({
-    format: "forma-canvas",
+    format: "vyn-canvas",
     version: 1,
     name: board.name,
     doc: board.doc,
     exportedAt: new Date().toISOString(),
-  }, null, 2), `${safeName(board.name)}.forma.json`, "application/json");
+  }, null, 2), `${safeName(board.name)}.vyn.json`, "application/json");
 }
 
 export function readProjectFile(text: string): { name: string; doc: CanvasDoc } | null {
   try {
     const parsed = JSON.parse(text) as { format?: string; name?: string; doc?: unknown };
-    if (parsed.format !== "forma-canvas") return null;
+    if (parsed.format !== "vyn-canvas" && parsed.format !== "forma-canvas") return null;
     const doc = parseCanvasDoc(parsed.doc);
     if (!doc) return null;
     return { name: typeof parsed.name === "string" ? parsed.name.slice(0, 80) : "Imported board", doc };

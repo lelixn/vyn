@@ -2,7 +2,7 @@
 
 ## Our pledge
 
-We are committed to making participation in MOTIF welcoming, respectful, and
+We are committed to making participation in VYN welcoming, respectful, and
 safe for everyone, regardless of background, identity, experience, or location.
 
 ## Expected behavior

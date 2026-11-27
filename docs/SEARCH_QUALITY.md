@@ -2,7 +2,7 @@
 
 ## Goal
 
-MOTIF search is precision-first. A query with no relevant results returns an
+VYN search is precision-first. A query with no relevant results returns an
 empty state; it is never padded with unrelated popular images.
 
 ## Ranking pipeline
@@ -36,7 +36,7 @@ sexual, nude, and explicit metadata. Assets without a provider safety status
 are rejected. Community results only come from `PUBLISHED` posts, while new
 uploads are held as `PENDING_REVIEW` until a moderator approves them.
 
-MOTIF uses official APIs only. Pinterest and Google Images are not scraped.
+VYN uses official APIs only. Pinterest and Google Images are not scraped.
 
 ## Automated fixtures
 
@@ -66,7 +66,7 @@ is reported in the release checklist after each production build.
 ## Known provider limits
 
 Wikimedia Commons does not expose a universal visual NSFW classifier through
-its API. MOTIF therefore relies on the provider's metadata plus the backend
+its API. VYN therefore relies on the provider's metadata plus the backend
 fail-closed text screen. If a deployment requires pixel-level classification,
 configure an approved moderation service before enabling that provider; do not
 silently treat unknown results as safe.

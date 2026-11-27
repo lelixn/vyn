@@ -15,11 +15,11 @@ describe("auth email links", () => {
 
   it("uses the configured public origin in production, including a base path", () => {
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://forma.example/app/");
+  vi.stubEnv("NEXT_PUBLIC_APP_URL", "https://vyn.example/app/");
     vi.stubEnv("NEXTAUTH_URL", "http://internal:3000");
 
     expect(buildAuthLink({ nextUrl: { origin: "http://internal:3000" } }, "/auth/verify-email", { token: "abc" }))
-      .toBe("https://forma.example/app/auth/verify-email?token=abc");
+      .toBe("https://vyn.example/app/auth/verify-email?token=abc");
   });
 
   it("fails fast in production when no public origin is configured", () => {

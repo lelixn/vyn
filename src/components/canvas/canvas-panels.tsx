@@ -222,7 +222,7 @@ export function AssetsPanel({ signedIn, onAdd, onUpload }: {
             ) : null}
           </>
         ) : mode === "collections" ? (
-          <p className="text-[11px] leading-relaxed text-muted">Import references from your saved FORMA collections and moodboards.</p>
+          <p className="text-[11px] leading-relaxed text-muted">Import references from your saved VYN collections and moodboards.</p>
         ) : (
           <p className="text-[11px] leading-relaxed text-muted">References saved on this device. Click one to place it on the canvas.</p>
         )}
@@ -253,7 +253,7 @@ export function AssetsPanel({ signedIn, onAdd, onUpload }: {
             <div className="border border-dashed border-line p-6 text-center">
               <FolderOpen size={20} className="mx-auto text-muted" />
               <p className="mt-2 text-xs font-medium">No saved collection images</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted">Save images to a FORMA collection and they will be available here.</p>
+              <p className="mt-1 text-[11px] leading-relaxed text-muted">Save images to a VYN collection and they will be available here.</p>
             </div>
           )
         ) : saved.items.length ? (
@@ -388,7 +388,7 @@ export function BoardsPanel({
             event.target.value = "";
             if (!file) return;
             const parsed = readProjectFile(await file.text());
-            if (!parsed) { toast.error("That is not a FORMA canvas project"); return; }
+            if (!parsed) { toast.error("That is not a VYN Canvas project"); return; }
             onImport(parsed.name, parsed.doc);
           }}
         />
@@ -487,7 +487,7 @@ export function AssistantPanel({ imageCount, selectedCount, signedIn, onCompose,
       <div className="border border-line bg-surface p-4">
         <span className="inline-flex items-center gap-2 eyebrow text-ink"><Wand2 size={12} /> Composition assistant</span>
         <p className="mt-2 text-[11px] leading-relaxed text-muted">
-          Describe the result and FORMA arranges your references into a real, editable composition. This runs locally and does not need an AI key.
+          Describe the result and VYN arranges your references into a real, editable composition. This runs locally and does not need an AI key.
         </p>
         <div className="mt-3 space-y-3">
           <Field label="Direction">

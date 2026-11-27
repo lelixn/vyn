@@ -15,7 +15,7 @@ export const POST = withApiGuard(async (request: NextRequest) => {
     const token = await issueToken(email, "RESET_PASSWORD", 60);
     const url = buildAuthLink(request, "/auth/reset-password", { token });
     try {
-      await sendEmail(email, "Reset your FORMA password", `Reset your password within 60 minutes: ${url}`);
+      await sendEmail(email, "Reset your VYN password", `Reset your password within 60 minutes: ${url}`);
     } catch {
       return fail("EMAIL_DELIVERY_FAILED", "We could not send the reset email. Please try again.", 502);
     }

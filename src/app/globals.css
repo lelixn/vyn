@@ -20,30 +20,30 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --canvas: #f7f5f1;
+  --canvas: #f7f7f5;
   --surface: #ffffff;
-  --ink: #171714;
-  --muted: #77746e;
-  --line: #dfdcd4;
-  --signal: #e4573d;
-  --signal-ink: #ffffff;
-  --sea: #1f6f63;
-  --gold: #b8893b;
-  --overlay: rgba(20, 19, 17, 0.58);
-  --shadow: 0 24px 60px -32px rgba(23, 23, 20, 0.28);
+  --ink: #111111;
+  --muted: #70706c;
+  --line: #d9d9d4;
+  --signal: #111111;
+  --signal-ink: #f7f7f5;
+  --sea: #5f5f5a;
+  --gold: #8a8a82;
+  --overlay: rgba(17, 17, 17, 0.58);
+  --shadow: 0 24px 60px -32px rgba(17, 17, 17, 0.24);
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --canvas: #0e0e0c;
-  --surface: #171714;
-  --ink: #f5f2ec;
-  --muted: #a5a199;
-  --line: #2d2c28;
-  --signal: #ff6b4a;
-  --signal-ink: #171714;
-  --sea: #6fc7b4;
-  --gold: #e3b765;
+  --canvas: #0b0b0b;
+  --surface: #141414;
+  --ink: #f4f4ef;
+  --muted: #a2a29d;
+  --line: #2d2d2a;
+  --signal: #f4f4ef;
+  --signal-ink: #0b0b0b;
+  --sea: #c2c2b9;
+  --gold: #a8a89e;
   --overlay: rgba(0, 0, 0, 0.66);
   --shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.72);
 }
@@ -160,13 +160,13 @@ body {
   background-size: 18px 18px;
 }
 
-@keyframes forma-rise {
+@keyframes vyn-rise {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 .rise {
-  animation: forma-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: vyn-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

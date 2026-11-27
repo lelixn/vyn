@@ -422,7 +422,7 @@ export function VisualDiscovery({ initialQuery = "", signedIn }: { initialQuery?
             Every reference,<br className="hidden sm:block" /> one search away.
           </h1>
           <p className="max-w-xl text-sm leading-relaxed text-muted">
-            Search open image libraries and the FORMA community together. Save what resonates, then carry it straight into the canvas.
+            Search open image libraries and the VYN community together. Save what resonates, then carry it straight into the canvas.
           </p>
 
           <div className="relative">

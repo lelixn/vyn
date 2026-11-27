@@ -7,7 +7,7 @@ import { serializePost } from "@/lib/serialize";
 import { ExploreFeed } from "@/components/discover/explore-feed";
 import { feedQuerySchema } from "@/lib/validation";
 
-export const metadata: Metadata = { title: "Explore", description: "Search and discover visual references from creators worldwide." };
+export const metadata: Metadata = { title: "VYN Explore", description: "Search and discover visual references from creators worldwide on VYN." };
 export const dynamic = "force-dynamic";
 
 type SearchParams = Promise<{ tab?: string; category?: string; q?: string; tag?: string }>;
@@ -35,8 +35,8 @@ export default async function ExplorePage({ searchParams }: { searchParams: Sear
     <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-10 sm:px-6 lg:px-10">
       <div className="mb-8 flex flex-col gap-4 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <span className="eyebrow">The visual atlas</span>
-          <h1 className="mt-3 font-display text-5xl sm:text-6xl">Explore</h1>
+           <span className="eyebrow">VYN / The visual atlas</span>
+           <h1 className="mt-3 font-display text-5xl sm:text-6xl">VYN Explore</h1>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-muted">
           A living index of visual references. Filter by discipline, follow a thread, and save what you want to return to.

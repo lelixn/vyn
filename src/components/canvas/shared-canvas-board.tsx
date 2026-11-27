@@ -65,7 +65,7 @@ export function SharedCanvasBoard({
               <img src={creatorImage} alt="" className="h-10 w-10 rounded-full border border-line object-cover" />
             ) : null}
             <div>
-              <span className="eyebrow">Shared canvas</span>
+              <span className="eyebrow">Shared VYN Canvas</span>
               <h1 className="mt-1 font-display text-3xl sm:text-4xl">{name}</h1>
               <p className="mt-1 text-xs text-muted">by {creator} · updated {new Date(updatedAt).toLocaleDateString()}</p>
             </div>
@@ -77,8 +77,8 @@ export function SharedCanvasBoard({
               <button type="button" onClick={() => zoomBy(1.14)} aria-label="Zoom in" className="rounded p-1.5 text-muted hover:text-ink"><ZoomIn size={14} /></button>
               <button type="button" onClick={fit} aria-label="Fit to screen" className="rounded p-1.5 text-muted hover:text-ink"><Maximize size={14} /></button>
             </div>
-            <Link href="/studio/canvas" className="inline-flex h-9 items-center gap-2 rounded-md border border-signal bg-signal px-3 text-xs font-medium text-[var(--signal-ink)] transition hover:brightness-95">
-              Open Canvas <ArrowUpRight size={14} />
+              <Link href="/studio/canvas" className="inline-flex h-9 items-center gap-2 rounded-md border border-signal bg-signal px-3 text-xs font-medium text-[var(--signal-ink)] transition hover:brightness-95">
+                Open VYN Canvas <ArrowUpRight size={14} />
             </Link>
           </div>
         </div>

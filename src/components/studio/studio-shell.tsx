@@ -62,7 +62,7 @@ export function StudioShell({ eyebrow, title, description, active, rail, activeR
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Link href="/explore" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-signal">
-                <ArrowLeft size={14} /> Back to explore
+                 <ArrowLeft size={14} /> Back to VYN Explore
               </Link>
               <span className="text-line">/</span>
               <span className="eyebrow">{eyebrow}</span>
@@ -127,7 +127,7 @@ export function StudioShell({ eyebrow, title, description, active, rail, activeR
             </div>
           </div>
           <div className="hidden border-t border-line px-4 py-4 lg:block">
-            <span className="flex items-center gap-2 eyebrow"><Sparkles size={12} /> FORMA Studios</span>
+            <span className="flex items-center gap-2 eyebrow"><Sparkles size={12} /> VYN Studios</span>
           </div>
         </aside>
 

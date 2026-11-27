@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CanvasStudio } from "@/components/canvas/canvas-studio";
 
 export const metadata: Metadata = {
-  title: "Canvas",
+  title: "VYN Canvas",
   description: "Compose references, type and shapes on an infinite canvas, apply templates and export finished visuals.",
 };
 

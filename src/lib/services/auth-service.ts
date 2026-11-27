@@ -32,7 +32,7 @@ function verificationTokenData(email: string, raw: string) {
 
 function verificationMessage(url: string) {
   return [
-    "Welcome to FORMA.",
+    "Welcome to VYN.",
     `Verify your email within 24 hours: ${url}`,
     "If you did not create this account, you can ignore this message.",
   ].join("\n");
@@ -81,7 +81,7 @@ export async function registerAccount(input: SignupInput, source?: AuthLinkSourc
 
     const url = buildAuthLink(source, "/auth/verify-email", { token: raw });
     try {
-      await sendEmail(email, "Verify your FORMA account", verificationMessage(url));
+      await sendEmail(email, "Verify your VYN account", verificationMessage(url));
     } catch {
       // Never leave an unverified account behind when its activation email fails.
       await db.user.delete({ where: { id: user.id } }).catch(() => undefined);
@@ -126,7 +126,7 @@ export async function resendVerificationEmail(emailInput: string, source?: AuthL
 
   const url = buildAuthLink(source, "/auth/verify-email", { token: raw });
   try {
-    await sendEmail(email, "Your new FORMA verification link", verificationMessage(url));
+    await sendEmail(email, "Your new VYN verification link", verificationMessage(url));
   } catch {
     await db.verificationToken.delete({ where: { id: created.id } }).catch(() => undefined);
     throw new EmailDeliveryError("We could not send the verification email. Please try again.");

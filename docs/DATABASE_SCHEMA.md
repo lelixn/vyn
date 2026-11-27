@@ -1,4 +1,4 @@
-# MOTIF — Database schema
+# VYN — Database schema
 
 PostgreSQL 15+. Prisma is the single source of truth (`prisma/schema.prisma`); the initial migration adds full-text search objects that Prisma cannot express.
 

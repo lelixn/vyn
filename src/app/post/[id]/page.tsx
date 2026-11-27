@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { id } = await params;
   const post = await getPost(id, null).catch(() => null);
   return {
-    title: post?.title ?? "Reference",
-    description: post?.description ?? "A visual reference on FORMA.",
+    title: `VYN · ${post?.title ?? "Reference"}`,
+    description: post?.description ?? "A visual reference on VYN.",
     openGraph: post?.images[0] ? { images: [post.images[0].url] } : undefined,
   };
 }

@@ -1,4 +1,4 @@
-# MOTIF — API reference
+# VYN — API reference
 
 Base URL: `/api`. All endpoints return JSON with either `{ data: ... }` or `{ error: { code, message, details? } }`.
 
@@ -18,7 +18,7 @@ Auth endpoints are handled by Auth.js at `/api/auth/*`. Public endpoints resolve
 - **Session required:** `/api/me`, notifications, likes, saves, comments writes, follows, blocks, collection writes, saved palettes and server-side studio projects. These power optional account sync and social features.
 - **Admin required:** all `/api/admin/*` routes.
 
-Anonymous publishing and reports are attributed to a reserved, non-loginable user (`GUEST_USER_EMAIL`, default `guest@forma.local`). Guest posts must be public or unlisted, are rate-limited, and submitted uploads enter `PENDING_REVIEW` before they can appear in public feeds. Studio drafts and bookmarks for visitors are persisted in browser storage rather than server-side user records.
+Anonymous publishing and reports are attributed to the reserved, non-loginable user configured by `GUEST_USER_EMAIL`. Guest posts must be public or unlisted, are rate-limited, and submitted uploads enter `PENDING_REVIEW` before they can appear in public feeds. Studio drafts and bookmarks for visitors are persisted in browser storage rather than server-side user records.
 
 ## Identity
 

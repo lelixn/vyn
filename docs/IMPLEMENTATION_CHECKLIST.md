@@ -1,4 +1,4 @@
-# MOTIF — Implementation checklist
+# VYN — Implementation checklist
 
 ## Phase 1 — Foundation
 
@@ -34,7 +34,7 @@
 - [x] Design extractor (k-means palette, HEX/RGB, copy, gradients, download, save)
 - [x] Sticker Studio (real segmentation, border/shadow/text/crop/rotate, PNG export, packs)
 - [x] Remix Lab (Konva canvas, layers, text/shapes, wallpaper/social export, drafts)
-- [x] MOTIF Canvas (large Konva workspace, drag/drop, uploads, multi-select, snapping/guides, templates, boards, composition assistant, device preview and PNG/JPEG/PDF export)
+- [x] VYN Canvas (large Konva workspace, drag/drop, uploads, multi-select, snapping/guides, templates, boards, composition assistant, device preview and PNG/JPEG/PDF export)
 - [x] Guest-local and account-synced Canvas boards, project JSON import/export and shared read-only Canvas links
 
 ## Phase 5 — Production

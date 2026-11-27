@@ -2,9 +2,9 @@ import Link from "next/link";
 import { Logo } from "./logo";
 
 const columns: Array<{ title: string; links: Array<[string, string]> }> = [
-  { title: "Discover", links: [["Visual discovery", "/discover"], ["Explore", "/explore"], ["Collections", "/collections"], ["Categories", "/explore#categories"]] },
-  { title: "Studios", links: [["Canvas", "/studio/canvas"], ["Sticker Studio", "/studio/sticker"], ["Design Extractor", "/studio/extractor"], ["Remix Lab", "/studio/remix"]] },
-  { title: "Create", links: [["Publish", "/create"], ["Sticker Studio", "/studio/sticker"], ["Remix Lab", "/studio/remix"]] },
+  { title: "Discover", links: [["VYN Discover", "/discover"], ["VYN Explore", "/explore"], ["VYN Collections", "/collections"], ["Categories", "/explore#categories"]] },
+  { title: "VYN Studios", links: [["VYN Canvas", "/studio/canvas"], ["VYN Sticker Studio", "/studio/sticker"], ["VYN Studio", "/studio/extractor"], ["VYN Remix Lab", "/studio/remix"]] },
+  { title: "Create", links: [["Publish", "/create"], ["VYN Sticker Studio", "/studio/sticker"], ["VYN Remix Lab", "/studio/remix"]] },
 ];
 
 export function Footer() {
@@ -28,7 +28,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-12 flex flex-col gap-2 border-t border-line pt-5 text-xs text-muted sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} FORMA. Where ideas take form.</span>
+          <span>© {new Date().getFullYear()} VYN. Discover. Collect. Create.</span>
           <span>Built for the global creative community.</span>
         </div>
       </div>

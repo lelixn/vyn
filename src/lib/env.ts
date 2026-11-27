@@ -24,7 +24,7 @@ const serverSchema = z.object({
   SMTP_PORT: z.coerce.number().default(1025),
   SMTP_USER: z.string().optional(),
   SMTP_PASSWORD: z.string().optional(),
-  MAIL_FROM: z.string().default("FORMA <hello@forma.local>"),
+  MAIL_FROM: z.string().default("VYN <hello@vyn.local>"),
   BACKGROUND_REMOVAL_PROVIDER: z.enum(["imgly", "removebg"]).default("imgly"),
   REMOVEBG_API_KEY: z.string().optional(),
   // Global visual discovery providers. Keyless providers stay enabled without
