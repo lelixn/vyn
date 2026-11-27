@@ -9,6 +9,13 @@ export class BackgroundRemovalUnavailableError extends Error {
 }
 
 /**
+ * The node package ships model metadata but serverless file tracing does not
+ * reliably include the large model chunks. IMG.LY hosts version-matched chunks
+ * over HTTPS, so load them from there instead of `node_modules` at runtime.
+ */
+const IMGLY_ASSETS_URL = "https://staticimgly.com/@imgly/background-removal-data/1.4.5/dist/";
+
+/**
  * Real segmentation only. No heuristic or simulated alpha is used.
  * - `imgly`: local ONNX model, assets cached by the library.
  * - `removebg`: the official remove.bg HTTP API (needs REMOVEBG_API_KEY).
@@ -42,7 +49,8 @@ export async function removeBackground(bytes: Buffer, filename = "image.png"): P
   try {
     const { removeBackground: segment } = await import("@imgly/background-removal-node");
     const blob = await segment(new Blob([Uint8Array.from(bytes)], { type: "image/png" }), {
-      model: "medium",
+      publicPath: IMGLY_ASSETS_URL,
+      model: "small",
       output: { format: "image/png", quality: 0.95 },
       proxyToWorker: false,
     });
