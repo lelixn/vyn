@@ -1,10 +1,5 @@
 import type { Metadata } from "next";
-import { getServerSession } from "next-auth";
-import { redirect } from "next/navigation";
-import { authOptions } from "@/lib/auth";
-import { db } from "@/lib/db";
-import { getAccountProfile } from "@/lib/services/user-service";
-import { AccountSettings, type AccountProfile } from "@/components/settings/account-settings";
+import { AccountSettings } from "@/components/settings/account-settings";
 
 export const metadata: Metadata = {
   title: "VYN Settings",
@@ -12,27 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export const dynamic = "force-dynamic";
-
-export default async function SettingsPage() {
-  const session = await getServerSession(authOptions);
-  if (!session?.user?.id) redirect("/auth/signin?callbackUrl=/settings");
-
-  const [account, categories] = await Promise.all([
-    getAccountProfile(session.user.id),
-    db.category.findMany({
-      where: { isActive: true },
-      orderBy: { sortOrder: "asc" },
-      select: { id: true, name: true },
-    }),
-  ]);
-
-  const profile: AccountProfile = {
-    ...account,
-    emailVerified: account.emailVerified?.toISOString() ?? null,
-    createdAt: account.createdAt.toISOString(),
-  };
-
+export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-20 pt-10 sm:px-6 lg:px-10">
       <div className="mb-10 border-b border-line pb-8">
@@ -42,7 +17,7 @@ export default async function SettingsPage() {
           Update your profile, tune recommendations, choose who sees your likes and set your workspace theme.
         </p>
       </div>
-      <AccountSettings initialProfile={profile} categories={categories} />
+      <AccountSettings />
     </div>
   );
 }

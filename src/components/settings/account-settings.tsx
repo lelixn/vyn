@@ -3,16 +3,16 @@
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { Check, LoaderCircle, LogOut, UploadCloud, X } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Avatar } from "@/components/ui/display";
+import { Avatar, ErrorState, Skeleton } from "@/components/ui/display";
 import { Field, Input, Switch, Textarea } from "@/components/ui/form";
-import { apiFetch } from "@/lib/client-api";
+import { ApiError, apiFetch } from "@/lib/client-api";
 import { cn, formatDate } from "@/lib/utils";
 import { useUiStore } from "@/store/ui-store";
 
-export interface AccountProfile {
+interface AccountProfile {
   id: string;
   email: string;
   username: string;
@@ -29,14 +29,9 @@ export interface AccountProfile {
   interests: Array<{ categoryId: string; weight: number }>;
 }
 
-export interface InterestCategory {
+interface InterestCategory {
   id: string;
   name: string;
-}
-
-interface Props {
-  initialProfile: AccountProfile;
-  categories: InterestCategory[];
 }
 
 const MAX_INTERESTS = 15;
@@ -88,17 +83,48 @@ function UploadField({
   );
 }
 
-export function AccountSettings({ initialProfile, categories }: Props) {
-  const [profile, setProfile] = useState(initialProfile);
-  const [interests, setInterests] = useState(() => initialProfile.interests.map((interest) => interest.categoryId));
+export function AccountSettings() {
+  const [profile, setProfile] = useState<AccountProfile | null>(null);
+  const [categories, setCategories] = useState<InterestCategory[]>([]);
+  const [interests, setInterests] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState<"image" | "coverImage" | null>(null);
   const { update } = useSession();
   const router = useRouter();
   const { theme, setTheme } = useUiStore();
 
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setLoadError(null);
+    Promise.all([
+      apiFetch<AccountProfile>("/api/me", { signal: controller.signal }),
+      apiFetch<InterestCategory[]>("/api/categories", { signal: controller.signal }),
+    ])
+      .then(([account, list]) => {
+        if (controller.signal.aborted) return;
+        setProfile(account);
+        setInterests(account.interests.map((interest) => interest.categoryId));
+        setCategories(list.map(({ id, name }) => ({ id, name })));
+      })
+      .catch((error: unknown) => {
+        if (controller.signal.aborted) return;
+        if (error instanceof ApiError && error.status === 401) {
+          window.location.assign("/auth/signin?callbackUrl=/settings");
+          return;
+        }
+        setLoadError(error instanceof Error ? error.message : "Could not load your settings");
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [reloadKey]);
+
   function patch(next: Partial<AccountProfile>) {
-    setProfile((current) => ({ ...current, ...next }));
+    if (!profile) return;
+    setProfile({ ...profile, ...next });
   }
 
   function toggleInterest(id: string) {
@@ -133,6 +159,7 @@ export function AccountSettings({ initialProfile, categories }: Props) {
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!profile) return;
     setSaving(true);
     try {
       const updated = await apiFetch<AccountProfile>("/api/me", {
@@ -163,6 +190,23 @@ export function AccountSettings({ initialProfile, categories }: Props) {
     } finally {
       setSaving(false);
     }
+  }
+
+  if (loading) {
+    return (
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="space-y-6">
+          <Skeleton className="h-8 w-48" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-64 w-full" />
+        </div>
+        <Skeleton className="h-72 w-full" />
+      </div>
+    );
+  }
+
+  if (loadError || !profile) {
+    return <ErrorState message={loadError ?? "Your account is unavailable."} onRetry={() => setReloadKey((key) => key + 1)} />;
   }
 
   return (
