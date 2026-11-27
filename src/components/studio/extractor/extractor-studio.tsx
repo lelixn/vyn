@@ -244,7 +244,7 @@ export function ExtractorStudio() {
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs">{color.hex.toUpperCase()}</span>
-                    <button type="button" aria-label={`Copy ${swatchLabel(color, index)}`} onClick={() => void copyValue(color.hex, `hex-${index}`)} className="text-muted transition hover:text-signal">
+                    <button type="button" aria-label={`Copy ${swatchLabel(color, index)}`} onClick={() => void copyValue(color.hex, `hex-${index}`)} className="text-muted transition hover:text-signal-text">
                       {copied === `hex-${index}` ? <Check size={13} /> : <Copy size={13} />}
                     </button>
                   </div>
@@ -301,8 +301,8 @@ export function ExtractorStudio() {
                   <span key={`${palette.id}-${index}`} className="h-6 w-6 rounded-full border border-line" style={{ background: color.hex }} />
                 ))}
               </div>
-              <button type="button" onClick={() => loadSaved(palette)} className="min-w-0 flex-1 truncate text-left text-xs font-medium hover:text-signal">{palette.name}</button>
-              <button type="button" aria-label={`Delete ${palette.name}`} onClick={() => void deleteSaved(palette)} className="text-muted transition hover:text-signal"><Trash2 size={14} /></button>
+              <button type="button" onClick={() => loadSaved(palette)} className="min-w-0 flex-1 truncate text-left text-xs font-medium hover:text-signal-text">{palette.name}</button>
+              <button type="button" aria-label={`Delete ${palette.name}`} onClick={() => void deleteSaved(palette)} className="text-muted transition hover:text-signal-text"><Trash2 size={14} /></button>
             </div>
           ))}
         </div>

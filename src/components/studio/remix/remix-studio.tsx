@@ -307,7 +307,7 @@ export function RemixStudio() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => applyPreset(preset.id)}
-                className={cx("flex h-16 flex-col items-center justify-center gap-1 rounded-md border text-[10px] transition", active ? "border-signal bg-signal/10 text-signal" : "border-line text-muted hover:bg-canvas hover:text-ink")}
+                className={cx("flex h-16 flex-col items-center justify-center gap-1 rounded-md border text-[10px] transition", active ? "border-signal bg-signal/10 text-signal-text" : "border-line text-muted hover:bg-canvas hover:text-ink")}
               >
                 {preset.id === "square" ? <Square size={16} /> : preset.id === "story" ? <Smartphone size={16} /> : <Monitor size={16} />}
                 <span>{preset.label}</span>
@@ -365,7 +365,7 @@ export function RemixStudio() {
               </button>
               <button type="button" aria-label={`Move ${layer.name} up`} onClick={() => moveLayer(layer.id, "up")} className="p-1 text-muted hover:text-ink"><ArrowUp size={13} /></button>
               <button type="button" aria-label={`Move ${layer.name} down`} onClick={() => moveLayer(layer.id, "down")} className="p-1 text-muted hover:text-ink"><ArrowDown size={13} /></button>
-              <button type="button" aria-label={`Delete ${layer.name}`} onClick={() => deleteLayer(layer.id)} className="p-1 text-muted hover:text-signal"><Trash2 size={13} /></button>
+              <button type="button" aria-label={`Delete ${layer.name}`} onClick={() => deleteLayer(layer.id)} className="p-1 text-muted hover:text-signal-text"><Trash2 size={13} /></button>
             </div>
           ))}
         </div>
@@ -394,7 +394,7 @@ export function RemixStudio() {
               <StudioButton variant="secondary" size="sm" onClick={() => moveLayer(selected.id, "front")}>Bring front</StudioButton>
               <StudioButton variant="secondary" size="sm" onClick={() => moveLayer(selected.id, "back")}>Send back</StudioButton>
             </div>
-            <StudioButton variant="ghost" size="sm" className="px-0 text-signal" onClick={() => deleteLayer(selected.id)}><Trash2 size={14} /> Delete layer</StudioButton>
+            <StudioButton variant="ghost" size="sm" className="px-0 text-signal-text" onClick={() => deleteLayer(selected.id)}><Trash2 size={14} /> Delete layer</StudioButton>
             <StudioNote>Delete removes the selected layer. Arrow keys nudge it; hold Shift for 10px steps.</StudioNote>
           </div>
         ) : <StudioNote>Click any element on the canvas to reveal its properties.</StudioNote>}
@@ -420,7 +420,7 @@ export function RemixStudio() {
                 </span>
               </button>
               {!authenticated ? (
-                <button type="button" aria-label={`Delete ${draft.name}`} onClick={() => localDrafts.remove(draft.id)} className="p-1 text-muted transition hover:text-signal"><Trash2 size={13} /></button>
+                <button type="button" aria-label={`Delete ${draft.name}`} onClick={() => localDrafts.remove(draft.id)} className="p-1 text-muted transition hover:text-signal-text"><Trash2 size={13} /></button>
               ) : null}
             </div>
           ))}

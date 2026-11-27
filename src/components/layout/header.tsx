@@ -74,8 +74,8 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-xs font-medium uppercase tracking-[0.1em] transition hover:text-signal",
-                pathname === item.href ? "text-signal" : "text-muted",
+                "text-xs font-medium uppercase tracking-[0.1em] transition hover:text-signal-text",
+                pathname === item.href ? "text-signal-text" : "text-muted",
               )}
             >
               {item.label}
@@ -143,12 +143,12 @@ export function Header() {
 
           {session ? (
             <div className="hidden items-center gap-2 sm:flex">
-              {session.user.role !== "USER" ? <Link href="/admin" className="eyebrow px-2 hover:text-signal">Admin</Link> : null}
-              <Link href="/settings" className="eyebrow px-2 hover:text-signal" aria-current={pathname === "/settings" ? "page" : undefined}>Settings</Link>
+              {session.user.role !== "USER" ? <Link href="/admin" className="eyebrow px-2 hover:text-signal-text">Admin</Link> : null}
+              <Link href="/settings" className="eyebrow px-2 hover:text-signal-text" aria-current={pathname === "/settings" ? "page" : undefined}>Settings</Link>
               <Link href={`/profile/${session.user.username}`} aria-label="Your profile">
                 <Avatar src={session.user.image} name={session.user.name ?? session.user.username} size={32} />
               </Link>
-              <button onClick={() => signOut({ callbackUrl: "/" })} className="eyebrow px-2 hover:text-signal">Sign out</button>
+              <button onClick={() => signOut({ callbackUrl: "/" })} className="eyebrow px-2 hover:text-signal-text">Sign out</button>
               <Button href="/create" variant="signal" size="sm" className="ml-1">Create <ArrowUpRight size={14} /></Button>
             </div>
           ) : (
@@ -174,7 +174,7 @@ export function Header() {
             {nav.map((item) => (
               <Link key={item.href} href={item.href} onClick={closeMobile} className="py-2 text-sm font-medium">{item.label}</Link>
             ))}
-            <Link href="/create" onClick={closeMobile} className="py-2 text-sm font-medium text-signal">Create</Link>
+            <Link href="/create" onClick={closeMobile} className="py-2 text-sm font-medium text-signal-text">Create</Link>
             {session ? (
               <>
                 <Link href={`/profile/${session.user.username}`} onClick={closeMobile} className="py-2 text-sm">Your profile</Link>

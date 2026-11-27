@@ -73,7 +73,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pa
             {profile.bio ? <p className="text-sm leading-relaxed">{profile.bio}</p> : null}
             <div className="space-y-2 text-xs text-muted">
               {profile.location ? <p className="flex items-center gap-2"><MapPin size={14} /> {profile.location}</p> : null}
-              {profile.website ? <a href={profile.website} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-signal"><Globe2 size={14} /> {profile.website.replace(/^https?:\/\//, "")}</a> : null}
+              {profile.website ? <a href={profile.website} target="_blank" rel="noreferrer" className="flex items-center gap-2 hover:text-signal-text"><Globe2 size={14} /> {profile.website.replace(/^https?:\/\//, "")}</a> : null}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <Stat label="Work" value={profile._count.posts} />

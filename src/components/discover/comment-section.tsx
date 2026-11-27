@@ -28,7 +28,7 @@ function CommentItem({ comment, onReply }: { comment: CommentData; onReply?: (id
             <span className="font-mono text-[10px] uppercase tracking-wider text-muted">{relativeTime(comment.createdAt)}</span>
           </div>
           <p className="mt-1 text-sm leading-relaxed">{comment.body}</p>
-          {onReply ? <button onClick={() => onReply(comment.id, comment.user.username ?? "")} className="mt-2 text-xs text-muted hover:text-signal">Reply</button> : null}
+          {onReply ? <button onClick={() => onReply(comment.id, comment.user.username ?? "")} className="mt-2 text-xs text-muted hover:text-signal-text">Reply</button> : null}
         </div>
       </div>
       {comment.replies.length ? (
@@ -76,7 +76,7 @@ export function CommentSection({ postId, initialComments }: { postId: string; in
         {parent ? (
           <div className="mb-3 flex items-center justify-between border border-line bg-surface px-3 py-2 text-xs text-muted">
             Replying to @{parent.name}
-            <button onClick={() => setParent(null)} className="hover:text-signal">Cancel</button>
+            <button onClick={() => setParent(null)} className="hover:text-signal-text">Cancel</button>
           </div>
         ) : null}
         <Field label="Add a note">

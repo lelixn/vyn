@@ -61,7 +61,7 @@ export function StudioShell({ eyebrow, title, description, active, rail, activeR
         <div className="mx-auto flex max-w-[1800px] flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:gap-8 lg:px-10">
           <div className="min-w-0 flex-1 space-y-2">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Link href="/explore" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-signal">
+              <Link href="/explore" className="inline-flex items-center gap-1.5 text-xs font-medium text-muted transition hover:text-signal-text">
                  <ArrowLeft size={14} /> Back to VYN Explore
               </Link>
               <span className="text-line">/</span>
@@ -88,7 +88,7 @@ export function StudioShell({ eyebrow, title, description, active, rail, activeR
                     title={studio.label}
                     className={cx(
                       "flex h-12 w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-md border text-[9px] font-medium uppercase tracking-[0.06em] transition lg:h-14 lg:w-full",
-                      active === studio.id ? "border-signal/40 bg-signal/10 text-signal" : "border-transparent text-muted hover:bg-canvas hover:text-ink",
+                      active === studio.id ? "border-signal/40 bg-signal/10 text-signal-text" : "border-transparent text-muted hover:bg-canvas hover:text-ink",
                     )}
                   >
                     <Icon size={18} />

@@ -481,7 +481,7 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
           className="h-8 w-40 rounded border border-transparent bg-transparent px-2 font-display text-lg outline-none transition hover:border-line focus:border-signal sm:w-56"
         />
 
-        <span className={cn("hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider sm:inline-flex", error ? "text-signal" : dirty ? "text-gold" : "text-muted")}>
+        <span className={cn("hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider sm:inline-flex", error ? "text-signal-text" : dirty ? "text-gold" : "text-muted")}>
           {saveState === "saving" ? <LoaderCircle size={11} className="animate-spin" /> : error ? <CloudOff size={11} /> : <Cloud size={11} />}
           {statusLabel}
         </span>
@@ -494,8 +494,8 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
         </div>
 
         <div className="flex items-center gap-1">
-          <button type="button" onClick={() => setPanMode((value) => !value)} aria-pressed={panMode} aria-label="Pan tool" title="Pan tool (hold space)" className={cn("inline-flex h-8 w-8 items-center justify-center rounded border transition", panMode ? "border-signal bg-signal/10 text-signal" : "border-line text-ink hover:bg-canvas")}><Hand size={14} /></button>
-          <button type="button" onClick={() => setPanMode(false)} aria-label="Select tool" title="Select tool" className={cn("inline-flex h-8 w-8 items-center justify-center rounded border transition", panMode ? "border-line text-ink hover:bg-canvas" : "border-signal bg-signal/10 text-signal")}><MousePointer2 size={14} /></button>
+          <button type="button" onClick={() => setPanMode((value) => !value)} aria-pressed={panMode} aria-label="Pan tool" title="Pan tool (hold space)" className={cn("inline-flex h-8 w-8 items-center justify-center rounded border transition", panMode ? "border-signal bg-signal/10 text-signal-text" : "border-line text-ink hover:bg-canvas")}><Hand size={14} /></button>
+          <button type="button" onClick={() => setPanMode(false)} aria-label="Select tool" title="Select tool" className={cn("inline-flex h-8 w-8 items-center justify-center rounded border transition", panMode ? "border-line text-ink hover:bg-canvas" : "border-signal bg-signal/10 text-signal-text")}><MousePointer2 size={14} /></button>
         </div>
 
         <div className="flex items-center gap-1">
@@ -519,7 +519,7 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
             aria-pressed={showGrid}
             aria-label="Toggle grid overlay"
             title="Toggle grid overlay"
-            className={cn("inline-flex h-8 items-center gap-1 rounded border px-2 text-[10px] uppercase tracking-wider transition", showGrid ? "border-signal text-signal" : "border-line text-muted hover:text-ink")}
+            className={cn("inline-flex h-8 items-center gap-1 rounded border px-2 text-[10px] uppercase tracking-wider transition", showGrid ? "border-signal text-signal-text" : "border-line text-muted hover:text-ink")}
           >
             Grid
           </button>
@@ -680,7 +680,7 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
             </div>
           ) : null}
           {panMode ? (
-            <div className="pointer-events-none absolute right-3 top-3 rounded-full border border-signal/40 bg-signal/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-signal">
+            <div className="pointer-events-none absolute right-3 top-3 rounded-full border border-signal/40 bg-signal/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-signal-text">
               Pan mode · drag to move the canvas
             </div>
           ) : null}
@@ -741,7 +741,7 @@ export function CanvasStudio({ initialBoardId }: { initialBoardId?: string }) {
               </Button>
             </div>
           )}
-          {error ? <p className="text-xs text-signal">{error}</p> : null}
+          {error ? <p className="text-xs text-signal-text">{error}</p> : null}
         </div>
       </Modal>
 

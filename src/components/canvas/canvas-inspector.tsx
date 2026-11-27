@@ -57,7 +57,7 @@ export function CanvasInspector(props: Props) {
               <button type="button" onClick={() => onDuplicate([single.id])} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] hover:border-ink"><Copy size={11} /> Duplicate</button>
               <button type="button" onClick={() => onReorder(single.id, "up")} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] hover:border-ink"><ChevronUp size={11} /> Forward</button>
               <button type="button" onClick={() => onReorder(single.id, "down")} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] hover:border-ink"><ChevronDown size={11} /> Back</button>
-              <button type="button" onClick={() => onRemove([single.id])} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] text-signal hover:border-signal"><Trash2 size={11} /> Delete</button>
+              <button type="button" onClick={() => onRemove([single.id])} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] text-signal-text hover:border-signal"><Trash2 size={11} /> Delete</button>
             </div>
           </ControlSection>
 
@@ -66,7 +66,7 @@ export function CanvasInspector(props: Props) {
               <SliderControl label="Corner radius" value={single.cornerRadius ?? 0} min={0} max={Math.round(Math.min(single.width, single.height) / 2)} onChange={(value) => onUpdateElement(single.id, { cornerRadius: value })} />
               <ToggleControl label="Grayscale" checked={single.grayscale === true} onChange={(value) => onUpdateElement(single.id, { grayscale: value })} description="Applies to preview and exported files." />
               {single.sourceUrl ? (
-                <a href={single.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-muted underline decoration-line underline-offset-2 hover:text-signal">
+                <a href={single.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-muted underline decoration-line underline-offset-2 hover:text-signal-text">
                   Open original source
                 </a>
               ) : null}
@@ -126,7 +126,7 @@ export function CanvasInspector(props: Props) {
           </div>
           <div className="flex flex-wrap gap-1.5">
             <button type="button" onClick={() => onDuplicate(selectedIds)} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] hover:border-ink"><Copy size={11} /> Duplicate</button>
-            <button type="button" onClick={() => onRemove(selectedIds)} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] text-signal hover:border-signal"><Trash2 size={11} /> Delete</button>
+            <button type="button" onClick={() => onRemove(selectedIds)} className="inline-flex items-center gap-1 rounded border border-line px-2 py-1 text-[10px] text-signal-text hover:border-signal"><Trash2 size={11} /> Delete</button>
           </div>
         </ControlSection>
       ) : (

@@ -58,7 +58,7 @@ export default async function CollectionsPage() {
                 <div className="mt-4 px-1 pb-2">
                   <div className="flex items-start justify-between gap-3">
                     <h2 className="font-display text-2xl leading-tight">{collection.title}</h2>
-                    <ArrowUpRight size={18} className="mt-1 text-muted transition group-hover:text-signal" />
+                    <ArrowUpRight size={18} className="mt-1 text-muted transition group-hover:text-signal-text" />
                   </div>
                   {collection.description ? <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{collection.description}</p> : null}
                   <div className="mt-5 flex items-center justify-between border-t border-line pt-3">

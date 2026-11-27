@@ -91,7 +91,7 @@ export function PostCard({ post, priority = false }: { post: PostCardData; prior
             onClick={() => toggle("save")}
             className={cn(
               "pointer-events-auto inline-flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-medium shadow-sm backdrop-blur-sm transition",
-              savedActive ? "border-signal bg-signal text-white" : "border-white/30 bg-black/45 text-white hover:bg-black/70",
+              savedActive ? "border-signal bg-signal text-[var(--signal-ink)]" : "border-white/30 bg-black/45 text-white hover:bg-black/70",
             )}
             aria-label={savedActive ? "Remove from saves" : "Save"}
           >

@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Badge({ children, className, tone = "neutral" }: { children: ReactNode; className?: string; tone?: "neutral" | "signal" | "sea" | "gold" }) {
   const tones = {
     neutral: "border-line text-muted",
-    signal: "border-signal/40 text-signal",
+    signal: "border-signal/40 text-signal-text",
     sea: "border-sea/40 text-sea",
     gold: "border-gold/40 text-gold",
   };
@@ -42,7 +42,7 @@ export function EmptyState({ title, description, action }: { title: string; desc
 export function ErrorState({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div className="flex flex-col items-start gap-3 border border-signal/30 bg-signal/5 p-6">
-      <span className="eyebrow text-signal">Something went wrong</span>
+      <span className="eyebrow text-signal-text">Something went wrong</span>
       <p className="text-sm">{message}</p>
       {onRetry ? <button onClick={onRetry} className="text-sm font-medium underline underline-offset-4">Try again</button> : null}
     </div>

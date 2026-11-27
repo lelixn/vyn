@@ -24,7 +24,7 @@ export function LocalBookmarks() {
         <Badge>{bookmarks.items.length} saved</Badge>
       </div>
 
-      {bookmarks.error ? <p className="mt-4 text-sm text-signal">{bookmarks.error}</p> : null}
+      {bookmarks.error ? <p className="mt-4 text-sm text-signal-text">{bookmarks.error}</p> : null}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {bookmarks.items.map((bookmark) => (
@@ -38,7 +38,7 @@ export function LocalBookmarks() {
             </Link>
             <div className="flex items-start gap-2 p-3">
               <div className="min-w-0 flex-1">
-                <Link href={`/post/${bookmark.postId}`} className="block truncate text-sm font-medium hover:text-signal">{bookmark.title}</Link>
+                <Link href={`/post/${bookmark.postId}`} className="block truncate text-sm font-medium hover:text-signal-text">{bookmark.title}</Link>
                 <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-wider text-muted">{bookmark.categoryName} · {bookmark.creatorName}</p>
               </div>
               <button
@@ -47,7 +47,7 @@ export function LocalBookmarks() {
                 onClick={() => {
                   if (bookmarks.remove(bookmark.id)) toast.success("Removed from local bookmarks");
                 }}
-                className="text-muted transition hover:text-signal"
+                className="text-muted transition hover:text-signal-text"
               >
                 <Trash2 size={14} />
               </button>

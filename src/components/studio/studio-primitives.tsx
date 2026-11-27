@@ -60,7 +60,7 @@ export function StudioIconButton({ label, className, children, type = "button", 
 export function StudioBadge({ children, tone = "neutral", className }: { children: ReactNode; tone?: "neutral" | "signal" | "sea" | "gold"; className?: string }) {
   const tones = {
     neutral: "border-line text-muted",
-    signal: "border-signal/40 text-signal",
+    signal: "border-signal/40 text-signal-text",
     sea: "border-sea/40 text-sea",
     gold: "border-gold/40 text-gold",
   };
@@ -74,7 +74,7 @@ export function StudioBadge({ children, tone = "neutral", className }: { childre
 export function EmptyPanel({ title, description, action, icon }: { title: string; description: string; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="flex min-h-[320px] flex-col items-center justify-center gap-5 border border-dashed border-line bg-surface/40 p-8 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-signal">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface text-signal-text">
         {icon ?? <Sparkles size={20} />}
       </span>
       <div className="space-y-2">
@@ -90,7 +90,7 @@ export function EmptyPanel({ title, description, action, icon }: { title: string
 export function ErrorPanel({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
     <div className="flex flex-col items-start gap-3 border border-signal/30 bg-signal/5 p-6" role="alert">
-      <span className="flex items-center gap-2 eyebrow text-signal"><AlertCircle size={14} /> Something went wrong</span>
+      <span className="flex items-center gap-2 eyebrow text-signal-text"><AlertCircle size={14} /> Something went wrong</span>
       <p className="text-sm leading-relaxed">{message}</p>
       {onRetry ? (
         <StudioButton variant="ghost" size="sm" onClick={onRetry} className="px-0 underline underline-offset-4">Try again</StudioButton>
@@ -102,7 +102,7 @@ export function ErrorPanel({ message, onRetry }: { message: string; onRetry?: ()
 export function LoadingPanel({ label }: { label: string }) {
   return (
     <div className="flex min-h-[320px] flex-col items-center justify-center gap-4 border border-line bg-surface/60" role="status" aria-live="polite">
-      <LoaderCircle size={26} className="animate-spin text-signal" />
+      <LoaderCircle size={26} className="animate-spin text-signal-text" />
       <span className="eyebrow">{label}</span>
     </div>
   );

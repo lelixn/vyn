@@ -101,7 +101,7 @@ function VisualCard({
           type="button"
           onClick={(event) => { event.stopPropagation(); onToggleSave(); }}
           aria-label={saved ? "Remove saved reference" : "Save reference"}
-          className={cn("rounded-full p-1.5 backdrop-blur-sm transition", saved ? "bg-signal text-white" : "bg-black/55 text-white hover:bg-black/70")}
+          className={cn("rounded-full p-1.5 backdrop-blur-sm transition", saved ? "bg-signal text-[var(--signal-ink)]" : "bg-black/55 text-white hover:bg-black/70")}
         >
           <Bookmark size={13} fill={saved ? "currentColor" : "none"} />
         </button>
@@ -109,7 +109,7 @@ function VisualCard({
           type="button"
           onClick={(event) => { event.stopPropagation(); onToggleSelect(); }}
           aria-label={selected ? "Remove from selection" : "Add to selection"}
-          className={cn("rounded-full p-1.5 backdrop-blur-sm transition", selected ? "bg-signal text-white" : "bg-black/55 text-white hover:bg-black/70")}
+          className={cn("rounded-full p-1.5 backdrop-blur-sm transition", selected ? "bg-signal text-[var(--signal-ink)]" : "bg-black/55 text-white hover:bg-black/70")}
         >
           {selected ? <Check size={13} /> : <Plus size={13} />}
         </button>
@@ -122,7 +122,7 @@ function VisualCard({
           aria-label={selected ? "Deselect" : "Select"}
           className={cn(
             "absolute left-2 top-2 flex h-6 w-6 items-center justify-center rounded-full border transition",
-            selected ? "border-signal bg-signal text-white" : "border-white/70 bg-black/40 text-transparent hover:text-white",
+            selected ? "border-signal bg-signal text-[var(--signal-ink)]" : "border-white/70 bg-black/40 text-transparent hover:text-white",
           )}
         >
           <Check size={12} />
@@ -203,7 +203,7 @@ function DetailOverlay({
                 <p>
                   <span className="eyebrow mr-2">Creator</span>
                   {item.creatorUrl ? (
-                    <a href={item.creatorUrl} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-2 hover:text-signal">{item.creator}</a>
+                    <a href={item.creatorUrl} target="_blank" rel="noreferrer" className="underline decoration-line underline-offset-2 hover:text-signal-text">{item.creator}</a>
                   ) : item.creator}
                 </p>
               ) : null}
@@ -213,12 +213,12 @@ function DetailOverlay({
               {item.orientation ? <p><span className="eyebrow mr-2">Orientation</span>{item.orientation}</p> : null}
               <p>
                 <span className="eyebrow mr-2">Source</span>
-                <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline decoration-line underline-offset-2 hover:text-signal">
+                <a href={item.sourceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 underline decoration-line underline-offset-2 hover:text-signal-text">
                   View original <ExternalLink size={12} />
                 </a>
               </p>
               {item.licenseUrl ? (
-                <p><a href={item.licenseUrl} target="_blank" rel="noreferrer" className="text-xs text-muted underline decoration-line underline-offset-2 hover:text-signal">License terms</a></p>
+                <p><a href={item.licenseUrl} target="_blank" rel="noreferrer" className="text-xs text-muted underline decoration-line underline-offset-2 hover:text-signal-text">License terms</a></p>
               ) : null}
             </div>
 
@@ -554,7 +554,7 @@ export function VisualDiscovery({ initialQuery = "", signedIn }: { initialQuery?
               {configuredProviders.map((provider) => <option key={provider.id} value={provider.id}>{provider.label}</option>)}
             </select>
             {activeFilters ? (
-              <button type="button" onClick={() => { setOrientation(""); setColor(""); setResolutionId(""); setSource(""); }} className="inline-flex items-center gap-1 rounded-full border border-signal/40 px-3 py-1 text-[11px] text-signal">
+              <button type="button" onClick={() => { setOrientation(""); setColor(""); setResolutionId(""); setSource(""); }} className="inline-flex items-center gap-1 rounded-full border border-signal/40 px-3 py-1 text-[11px] text-signal-text">
                 Clear filters ({activeFilters})
               </button>
             ) : null}

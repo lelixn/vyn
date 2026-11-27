@@ -70,9 +70,9 @@ export default async function PostPage({ params }: { params: Params }) {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pb-16 pt-8 sm:px-6 lg:px-10">
       <div className="mb-6 flex flex-wrap items-center gap-3 text-xs text-muted">
-        <Link href="/explore" className="hover:text-signal">Explore</Link>
+        <Link href="/explore" className="hover:text-signal-text">Explore</Link>
         <span>/</span>
-        <Link href={`/explore?category=${post.category.slug}`} className="hover:text-signal">{post.category.name}</Link>
+        <Link href={`/explore?category=${post.category.slug}`} className="hover:text-signal-text">{post.category.name}</Link>
         <span>/</span>
         <span className="text-ink">Reference</span>
       </div>
@@ -158,7 +158,7 @@ export default async function PostPage({ params }: { params: Params }) {
             {post.tags.length ? (
               <div className="flex flex-wrap gap-2">
                 {post.tags.map((item) => (
-                  <Link key={item.tagId} href={`/explore?tag=${item.tag.slug}`} className="rounded-full border border-line px-3 py-1.5 text-xs text-muted transition hover:border-signal hover:text-signal">
+                  <Link key={item.tagId} href={`/explore?tag=${item.tag.slug}`} className="rounded-full border border-line px-3 py-1.5 text-xs text-muted transition hover:border-signal hover:text-signal-text">
                     #{item.tag.name}
                   </Link>
                 ))}
@@ -179,14 +179,14 @@ export default async function PostPage({ params }: { params: Params }) {
                     {palette.map((color, index) => <span key={index} className="flex-1" style={{ background: color.hex }} title={color.hex} />)}
                   </div>
                 ) : null}
-                <Link href={`/studio/extractor?imageId=${image.id}`} className="mt-4 inline-flex items-center gap-2 text-xs font-medium hover:text-signal">
+                <Link href={`/studio/extractor?imageId=${image.id}`} className="mt-4 inline-flex items-center gap-2 text-xs font-medium hover:text-signal-text">
                   Open full palette <ArrowUpRight size={13} />
                 </Link>
               </div>
             ) : null}
 
             {post.sourceUrl ? (
-              <a href={post.sourceUrl} target="_blank" rel="noreferrer noopener" className="flex items-center justify-between border-b border-line py-3 text-xs hover:text-signal">
+              <a href={post.sourceUrl} target="_blank" rel="noreferrer noopener" className="flex items-center justify-between border-b border-line py-3 text-xs hover:text-signal-text">
                 Source <ExternalLink size={14} />
               </a>
             ) : null}

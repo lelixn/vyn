@@ -137,7 +137,7 @@ export function CreateForm() {
           </div>
         ) : null}
 
-        {error ? <p className="border border-signal/40 bg-signal/5 p-4 text-sm text-signal">{error}</p> : null}
+        {error ? <p className="border border-signal/40 bg-signal/5 p-4 text-sm text-signal-text">{error}</p> : null}
       </div>
 
       <aside className="space-y-6 border border-line bg-surface p-6">

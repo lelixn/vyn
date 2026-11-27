@@ -20,7 +20,7 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
     <label className="block space-y-2">
       <span className="eyebrow">{label}</span>
       {children}
-      {error ? <span className="block text-xs text-signal">{error}</span> : hint ? <span className="block text-xs text-muted">{hint}</span> : null}
+      {error ? <span className="block text-xs text-signal-text">{error}</span> : hint ? <span className="block text-xs text-muted">{hint}</span> : null}
     </label>
   );
 }

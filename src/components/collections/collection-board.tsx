@@ -157,7 +157,7 @@ export function CollectionBoard(props: BoardProps) {
                     <Image src={item.post.images[0].thumbnailUrl} alt={item.post.title} fill sizes="33vw" className="object-cover transition duration-500 group-hover:scale-105" />
                   </div>
                   <div className="mt-3 px-1 pb-1">
-                    <Link href={`/post/${item.post.id}`} className="line-clamp-1 text-sm font-medium hover:text-signal">{item.post.title}</Link>
+                    <Link href={`/post/${item.post.id}`} className="line-clamp-1 text-sm font-medium hover:text-signal-text">{item.post.title}</Link>
                     <div className="mt-1 flex items-center justify-between text-[11px] text-muted">
                       <span>@{item.post.creator.username}</span>
                       <span>{item.post.category.name}</span>

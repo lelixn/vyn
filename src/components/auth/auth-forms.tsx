@@ -59,8 +59,8 @@ export function AuthErrorNotice({ code }: { code?: string }) {
       </div>
       {needsVerification ? <ResendVerificationForm compact /> : null}
       <div className="flex flex-wrap gap-3 border-t border-line pt-5 text-xs">
-        <Link href="/auth/signin" className="hover:text-signal">Back to sign in</Link>
-        <Link href="/auth/reset-password" className="hover:text-signal">Reset password</Link>
+        <Link href="/auth/signin" className="hover:text-signal-text">Back to sign in</Link>
+        <Link href="/auth/reset-password" className="hover:text-signal-text">Reset password</Link>
       </div>
     </div>
   );
@@ -106,7 +106,7 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
       <form onSubmit={submit} className="space-y-5">
         <Field label="Email"><Input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@studio.com" /></Field>
         <Field label="Password"><Input type="password" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 10 characters" /></Field>
-        {error ? <p role="alert" className="text-sm text-signal">{error}</p> : null}
+        {error ? <p role="alert" className="text-sm text-signal-text">{error}</p> : null}
         <Button type="submit" variant="signal" size="lg" className="w-full" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Button>
       </form>
       {errorCode === "EMAIL_NOT_VERIFIED" ? (
@@ -122,8 +122,8 @@ export function SignInForm({ googleEnabled }: { googleEnabled: boolean }) {
         </>
       ) : null}
       <div className="flex justify-between text-xs text-muted">
-        <Link href="/auth/reset-password" className="hover:text-signal">Forgot password?</Link>
-        <Link href="/auth/signup" className="hover:text-signal">Create an account</Link>
+        <Link href="/auth/reset-password" className="hover:text-signal-text">Forgot password?</Link>
+        <Link href="/auth/signup" className="hover:text-signal-text">Create an account</Link>
       </div>
     </div>
   );
@@ -155,7 +155,7 @@ export function ResendVerificationForm({ initialEmail = "", compact = false }: {
         <Input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@studio.com" />
       </Field>
       {message ? <p role="status" className="text-xs text-muted">{message}</p> : null}
-      {error ? <p role="alert" className="text-sm text-signal">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-signal-text">{error}</p> : null}
       <Button type="submit" variant={compact ? "secondary" : "signal"} size={compact ? "md" : "lg"} className="w-full" disabled={busy}>
         {busy ? "Sending…" : "Resend verification email"}
       </Button>
@@ -199,9 +199,9 @@ export function SignUpForm() {
       <Field label="Username"><Input required pattern="[a-zA-Z0-9_-]+" minLength={3} maxLength={30} value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} placeholder="your-handle" /></Field>
       <Field label="Email"><Input required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@studio.com" /></Field>
       <Field label="Password" hint="At least 10 characters"><Input required type="password" minLength={10} value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} /></Field>
-      {error ? <p role="alert" className="text-sm text-signal">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-signal-text">{error}</p> : null}
       <Button type="submit" variant="signal" size="lg" className="w-full" disabled={busy}>{busy ? "Creating…" : "Join VYN"}</Button>
-      <p className="text-center text-xs text-muted">Already a member? <Link href="/auth/signin" className="hover:text-signal">Sign in</Link></p>
+      <p className="text-center text-xs text-muted">Already a member? <Link href="/auth/signin" className="hover:text-signal-text">Sign in</Link></p>
     </form>
   );
 }
@@ -251,7 +251,7 @@ export function VerifyEmailForm({ initialToken }: { initialToken: string }) {
         <Input required value={token} onChange={(event) => setToken(event.target.value)} />
       </Field>
       {busy ? <p role="status" className="text-sm text-muted">Verifying your email…</p> : null}
-      {message ? <p role="alert" className="text-sm text-signal">{message}</p> : null}
+      {message ? <p role="alert" className="text-sm text-signal-text">{message}</p> : null}
       <Button type="submit" variant="signal" size="lg" className="w-full" disabled={busy || !token.trim()}>{busy ? "Verifying…" : "Verify email"}</Button>
       <div className="border-t border-line pt-5">
         <p className="eyebrow mb-3">Link expired or lost?</p>

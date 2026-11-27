@@ -153,7 +153,7 @@ export function PostDetailActions(props: Props) {
         <button
           onClick={toggleFollow}
           className={cn(
-            "mt-4 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] transition hover:text-signal",
+            "mt-4 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.1em] transition hover:text-signal-text",
             following ? "text-sea" : "text-ink",
           )}
         >

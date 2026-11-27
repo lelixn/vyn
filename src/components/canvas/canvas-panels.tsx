@@ -195,7 +195,7 @@ export function AssetsPanel({ signedIn, onAdd, onUpload }: {
               </Select>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted transition hover:text-signal">
+              <button type="button" onClick={() => fileRef.current?.click()} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted transition hover:text-signal-text">
                 <ImagePlus size={13} /> Upload image
               </button>
               {uploading ? <span className="inline-flex items-center gap-1 text-[10px] text-muted"><LoaderCircle size={12} className="animate-spin" /> Uploading</span> : null}
@@ -229,7 +229,7 @@ export function AssetsPanel({ signedIn, onAdd, onUpload }: {
       </div>
 
       <div className="min-h-0 flex-1 overflow-y-auto p-3">
-        {error ? <p className="p-2 text-xs text-signal">{error}</p> : null}
+        {error ? <p className="p-2 text-xs text-signal-text">{error}</p> : null}
         {mode === "discover" ? (
           loading && !results.length ? (
             <div className="grid grid-cols-2 gap-2">
@@ -296,7 +296,7 @@ export function TemplatesPanel({ current, onApply }: { current: string | null | 
             key={item.id}
             type="button"
             onClick={() => setCategory(item.id)}
-            className={cn("shrink-0 rounded-full border px-2.5 py-1 text-[10px] transition", category === item.id ? "border-signal bg-signal text-white" : "border-line text-muted hover:text-ink")}
+            className={cn("shrink-0 rounded-full border px-2.5 py-1 text-[10px] transition", category === item.id ? "border-signal bg-signal text-[var(--signal-ink)]" : "border-line text-muted hover:text-ink")}
           >
             {item.label}
           </button>
@@ -326,7 +326,7 @@ export function TemplatesPanel({ current, onApply }: { current: string | null | 
                 <span className="block truncate text-xs font-medium">{template.label}</span>
                 <span className="mt-0.5 block font-mono text-[9px] uppercase tracking-wider text-muted">{template.detail}</span>
               </span>
-              {active ? <span className="font-mono text-[9px] uppercase text-signal">Active</span> : <Plus size={14} className="text-muted" />}
+              {active ? <span className="font-mono text-[9px] uppercase text-signal-text">Active</span> : <Plus size={14} className="text-muted" />}
             </button>
           );
         })}
@@ -416,7 +416,7 @@ export function BoardsPanel({
               type="button"
               onClick={() => onDelete(board.id)}
               aria-label={`Delete ${board.name}`}
-              className="rounded p-1 text-muted opacity-0 transition hover:text-signal group-hover:opacity-100"
+              className="rounded p-1 text-muted opacity-0 transition hover:text-signal-text group-hover:opacity-100"
             >
               <Trash2 size={13} />
             </button>
@@ -428,7 +428,7 @@ export function BoardsPanel({
         <div className="space-y-2 border-t border-line pt-4">
           <div className="flex items-center justify-between">
             <span className="eyebrow">Cloud boards</span>
-            <button type="button" onClick={onRefreshCloud} className="inline-flex items-center gap-1 text-[10px] text-muted hover:text-signal"><RefreshCw size={11} /> Refresh</button>
+            <button type="button" onClick={onRefreshCloud} className="inline-flex items-center gap-1 text-[10px] text-muted hover:text-signal-text"><RefreshCw size={11} /> Refresh</button>
           </div>
           {cloudOnly.length ? cloudOnly.map((board) => (
             <button key={board.id} type="button" onClick={() => onOpenCloud(board.id)} className="flex w-full items-center gap-2 border border-line bg-surface p-2 text-left transition hover:border-ink">

@@ -327,7 +327,7 @@ export function AccountSettings() {
                       checked={selected}
                       onChange={() => toggleInterest(category.id)}
                     />
-                    {selected ? <Check size={16} className="text-signal" aria-hidden="true" /> : null}
+                    {selected ? <Check size={16} className="text-signal-text" aria-hidden="true" /> : null}
                   </label>
                 );
               })}

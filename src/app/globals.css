@@ -13,6 +13,7 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-signal: var(--signal);
+  --color-signal-text: var(--signal-text);
   --color-sea: var(--sea);
   --color-gold: var(--gold);
 }
@@ -23,10 +24,11 @@
   --canvas: #f7f5f1;
   --surface: #ffffff;
   --ink: #171714;
-  --muted: #77746e;
+  --muted: #6f6c66;
   --line: #dfdcd4;
   --signal: #e4573d;
-  --signal-ink: #ffffff;
+  --signal-text: #c63f28;
+  --signal-ink: #171714;
   --sea: #1f6f63;
   --gold: #b8893b;
   --overlay: rgba(20, 19, 17, 0.58);
@@ -41,6 +43,7 @@
   --muted: #a5a199;
   --line: #2d2d2a;
   --signal: #ff6b4a;
+  --signal-text: #ff6b4a;
   --signal-ink: #171714;
   --sea: #6fc7b4;
   --gold: #e3b765;

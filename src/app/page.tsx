@@ -48,7 +48,7 @@ export default async function LandingPage() {
             <Badge tone="signal" className="mb-8 w-fit">A home for creative references</Badge>
             <h1 className="font-display text-[clamp(3.2rem,7vw,7rem)] font-medium leading-[0.92] tracking-[-0.055em]">
               Collect what<br />moves you.<br />
-              <span className="text-signal">Make what</span><br />comes next.
+              <span className="text-signal-text">Make what</span><br />comes next.
             </h1>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               VYN is a visual discovery workspace for designers, artists and curious minds. Save references, build moodboards, extract palettes and remix ideas into something entirely yours.
@@ -106,7 +106,7 @@ export default async function LandingPage() {
              ["VYN Canvas", "/studio/canvas"],
              ["VYN Collections", "/collections"],
           ] as Array<[string, string]>).map(([label, href]) => (
-            <Link key={href} href={href} className="group inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-muted transition hover:text-signal">
+            <Link key={href} href={href} className="group inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.1em] text-muted transition hover:text-signal-text">
               {label} <MoveDownRight size={13} className="transition group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </Link>
           ))}
@@ -139,7 +139,7 @@ export default async function LandingPage() {
                     <h3 className="font-display text-2xl">{collection.title}</h3>
                     <p className="mt-1 text-xs text-muted">by @{collection.owner.username} · {collection.items.length} pieces</p>
                   </div>
-                  <ArrowUpRight size={18} className="mt-1 text-muted transition group-hover:text-signal" />
+                  <ArrowUpRight size={18} className="mt-1 text-muted transition group-hover:text-signal-text" />
                 </div>
               </Link>
             );

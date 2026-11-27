@@ -391,8 +391,8 @@ export function StickerStudio() {
               <div key={project.id} className="flex items-center gap-2 border border-line bg-canvas p-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={project.resultImageUrl} alt="" className="h-12 w-12 rounded border border-line object-contain" />
-                <button type="button" onClick={() => void loadLocalProject(project)} className="min-w-0 flex-1 truncate text-left text-xs font-medium hover:text-signal">{project.name}</button>
-                <button type="button" aria-label={`Delete ${project.name}`} onClick={() => localProjects.remove(project.id)} className="text-muted transition hover:text-signal"><Trash2 size={14} /></button>
+                <button type="button" onClick={() => void loadLocalProject(project)} className="min-w-0 flex-1 truncate text-left text-xs font-medium hover:text-signal-text">{project.name}</button>
+                <button type="button" aria-label={`Delete ${project.name}`} onClick={() => localProjects.remove(project.id)} className="text-muted transition hover:text-signal-text"><Trash2 size={14} /></button>
               </div>
             ))}
           </div>
