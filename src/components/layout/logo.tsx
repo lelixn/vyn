@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 export function Logo({ compact = false, className }: { compact?: boolean; className?: string }) {
   return (
-    <Link href="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label="VYN home">
+    <Link href="/" className={cn("group inline-flex items-center gap-2.5", className)}>
       <span className="grid h-7 w-7 shrink-0 place-items-center bg-ink text-canvas transition-colors group-hover:bg-signal" aria-hidden="true">
         <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="square" strokeLinejoin="miter">
           <path d="M3.5 5.5 7.8 18.5 12 9.8l4.2 8.7 4.3-13" />
