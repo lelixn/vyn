@@ -3,6 +3,9 @@ import { fail, withApiGuard } from "@/lib/api-response";
 import { removeBackground } from "@/lib/background-removal";
 import { MAX_UPLOAD_BYTES, validateImage } from "@/lib/images/process";
 
+export const runtime = "nodejs";
+export const maxDuration = 120;
+
 export const POST = withApiGuard(async (request: NextRequest) => {
   const form = await request.formData();
   const file = form.get("file");

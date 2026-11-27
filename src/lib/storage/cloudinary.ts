@@ -3,6 +3,7 @@ import { getServerEnv } from "@/lib/env";
 import type { StorageProvider, StoredObject } from "./types";
 
 let configured = false;
+const CLOUDINARY_FOLDER = "forma";
 
 function ensureConfig() {
   if (configured) return;
@@ -26,7 +27,7 @@ export const cloudinaryStorage: StorageProvider = {
     const publicId = key.replace(/\.[^.]+$/, "");
     const result = await new Promise<{ secure_url: string; public_id: string }>((resolve, reject) => {
       const stream = cloudinary.uploader.upload_stream(
-        { public_id: publicId, resource_type: "image", folder: "forma", overwrite: true },
+        { public_id: publicId, resource_type: "image", folder: CLOUDINARY_FOLDER, overwrite: true },
         (error, uploadResult) => {
           if (error || !uploadResult) reject(error ?? new Error("Cloudinary upload failed"));
           else resolve(uploadResult);
@@ -38,6 +39,6 @@ export const cloudinaryStorage: StorageProvider = {
   },
   async deleteObject(key) {
     ensureConfig();
-    await cloudinary.uploader.destroy(key.replace(/\.[^.]+$/, ""));
+    await cloudinary.uploader.destroy(`${CLOUDINARY_FOLDER}/${key.replace(/\.[^.]+$/, "")}`);
   },
 };

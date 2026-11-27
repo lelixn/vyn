@@ -6,6 +6,9 @@ import type { StorageProvider } from "./types";
 
 export function getStorageProvider(): StorageProvider {
   const driver = getServerEnv().STORAGE_DRIVER;
+  if (process.env.NODE_ENV === "production" && driver === "local") {
+    throw new Error("Local filesystem storage is not allowed in production");
+  }
   if (driver === "s3") return s3Storage;
   if (driver === "cloudinary") return cloudinaryStorage;
   return localStorage;

@@ -83,6 +83,11 @@ Never mark background removal as successful when the provider fails. The API ret
 
 ## 6. Database migrations
 
+For Neon and other providers with pooled connections, `DATABASE_URL` is used by
+the application and `DIRECT_URL` is used by Prisma CLI migrations through the
+datasource `directUrl` setting. Keep both values on the same database and use
+TLS (`sslmode=require`).
+
 Development:
 
 ```bash
