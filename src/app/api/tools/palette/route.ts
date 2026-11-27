@@ -4,7 +4,7 @@ import { NextRequest } from "next/server";
 import { fail, ok, withApiGuard } from "@/lib/api-response";
 import { db } from "@/lib/db";
 import { extractPalette, suggestGradients } from "@/lib/images/palette";
-import { MAX_UPLOAD_BYTES, validateImage } from "@/lib/images/process";
+import { maxUploadBytes, uploadSizeMessage, validateImage } from "@/lib/images/process";
 import { localObjectPath } from "@/lib/storage/local";
 import { isValidHttpUrl } from "@/lib/utils";
 
@@ -30,7 +30,7 @@ export const POST = withApiGuard(async (request: NextRequest) => {
     const form = await request.formData();
     const file = form.get("file");
     if (file instanceof File && file.size) {
-      if (file.size > MAX_UPLOAD_BYTES) return fail("UPLOAD_ERROR", "Images must be 12 MB or smaller", 400);
+      if (file.size > maxUploadBytes()) return fail("UPLOAD_ERROR", uploadSizeMessage(), 400);
       bytes = Buffer.from(await file.arrayBuffer());
       await validateImage(bytes, file.type);
     }

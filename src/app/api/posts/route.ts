@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { fail, ok, withApiGuard } from "@/lib/api-response";
 import { blockedUploadText } from "@/lib/content-safety";
 import { resolvePublisherId } from "@/lib/guest";
-import { MAX_UPLOAD_BYTES, validateImage } from "@/lib/images/process";
+import { maxUploadBytes, uploadSizeMessage, validateImage } from "@/lib/images/process";
 import { listFeed, createPost } from "@/lib/services/post-service";
 import { feedQuerySchema, postCreateSchema } from "@/lib/validation";
 
@@ -38,7 +38,7 @@ export const POST = withApiGuard(async (request: NextRequest, ctx) => {
   if (files.length > 8) return fail("VALIDATION_ERROR", "A post can contain up to 8 images", 400);
   for (const file of files) {
     if (!file.type.startsWith("image/")) return fail("UPLOAD_ERROR", "Only image files are supported", 400);
-    if (file.size > MAX_UPLOAD_BYTES) return fail("UPLOAD_ERROR", "Images must be 12 MB or smaller", 400);
+    if (file.size > maxUploadBytes()) return fail("UPLOAD_ERROR", uploadSizeMessage(), 400);
   }
   const blockedMessage = blockedUploadText([raw.title, raw.description, raw.tags, raw.attribution, files.map((file) => file.name)]);
   if (blockedMessage) return fail("UPLOAD_ERROR", blockedMessage, 400);

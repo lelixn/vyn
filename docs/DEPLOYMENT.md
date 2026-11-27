@@ -21,7 +21,14 @@ VYN runs on Node 20.19+ with a PostgreSQL database and an S3-compatible object s
 - [ ] Backups configured for PostgreSQL
 - [ ] Error monitoring configured (the structured logger writes JSON to stdout)
 - [ ] Load balancer health check configured for `GET /api/health` and expects `200`
-      only when the application can reach PostgreSQL
+       only when the application can reach PostgreSQL
+
+On Vercel Hobby, the app automatically limits uploads to 4 MiB to stay below
+the platform's default function request-body limit. The full 12 MiB application
+limit is used elsewhere, or when Vercel's larger Node.js request-body setting
+is explicitly enabled on a supported plan. Account email delivery and
+background removal are optional launch integrations, but their user-facing
+flows remain unavailable until SMTP and a segmentation provider are configured.
 
 ## 2. Build and migrate
 

@@ -5,6 +5,10 @@ import { logger } from "@/lib/logger";
 
 export async function sendEmail(to: string, subject: string, text: string) {
   const env = getServerEnv();
+  const localHost = ["localhost", "127.0.0.1", "::1"].includes(env.SMTP_HOST);
+  if (process.env.NODE_ENV === "production" && (localHost || !env.SMTP_USER || !env.SMTP_PASSWORD)) {
+    throw new Error("Production email delivery is not configured");
+  }
   const recipient = z.string().email().max(320).parse(to).trim();
   if ([recipient, subject, text].some((value) => /[\r\n]/.test(value))) {
     throw new Error("Email content contains invalid line breaks");

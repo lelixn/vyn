@@ -1,7 +1,18 @@
 import sharp from "sharp";
 
 export const MAX_UPLOAD_BYTES = 12 * 1024 * 1024;
+export const VERCEL_DEFAULT_UPLOAD_BYTES = 4 * 1024 * 1024;
 export const MAX_DIMENSION = 6000;
+
+export function maxUploadBytes() {
+  return process.env.VERCEL === "1" && process.env.VERCEL_SUPPORT_LARGE_REQUEST_BODY !== "1"
+    ? VERCEL_DEFAULT_UPLOAD_BYTES
+    : MAX_UPLOAD_BYTES;
+}
+
+export function uploadSizeMessage() {
+  return `Images must be ${(maxUploadBytes() / (1024 * 1024)).toFixed(0)} MiB or smaller`;
+}
 
 const signatures: Array<{ mime: string; test: (b: Buffer) => boolean }> = [
   { mime: "image/png", test: (b) => b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) },
@@ -19,7 +30,7 @@ export function sniffImageMime(bytes: Buffer) {
 
 export async function validateImage(bytes: Buffer, declaredType?: string) {
   if (bytes.byteLength === 0) throw new ImageValidationError("The file is empty");
-  if (bytes.byteLength > MAX_UPLOAD_BYTES) throw new ImageValidationError("Images must be 12 MB or smaller");
+  if (bytes.byteLength > maxUploadBytes()) throw new ImageValidationError(uploadSizeMessage());
 
   const mime = sniffImageMime(bytes);
   if (!mime) throw new ImageValidationError("Only PNG, JPEG, WebP, GIF and AVIF images are accepted");
